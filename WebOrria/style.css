@@ -1,0 +1,128 @@
+body{
+    background-color: rgb(0, 0, 0);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    display: flex;              
+    flex-direction: column;
+    margin: 0; 
+}
+
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 30px;
+    padding: 20px;
+    margin: 0;
+    border-bottom: 4px;
+    background-color: rgb(200, 0, 0);
+}
+
+.navbar_lista{
+    display: flex;
+    align-items: center;
+    list-style: none;
+
+}
+
+.navbar ul{
+    padding: 0;
+}
+
+.link{
+    display: inline-block;
+    font-size: 15px;
+}
+
+.navbar1{
+    display: flex;
+    text-decoration: none;
+    color: black;
+    padding: 15px;
+    margin: 5px;
+    border-radius: 10px;
+}
+
+.navbar1:hover{
+    box-shadow: 0px 10px 13px #000000; 
+    background-color: rgb(180, 0, 0);
+}
+
+.navbar_img{ 
+    height: 30px;
+    width: 50px;
+    border-radius: 10px;
+}
+
+.ordainketa{ 
+    height: 20px;
+    width: 20px;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.ordainketa:hover{
+    box-shadow: 2px 10px 13px #000000;
+    background-color: rgb(180, 0, 0);
+}
+
+.logo{
+    margin: auto;
+    left: 0;
+    right: 0;
+    width: 33%;
+    padding-top: 100px;
+}
+
+.footer{
+    display: flex;
+    flex-direction: row;
+    justify-content:space-between;
+    box-sizing: border-box;
+    background-color: rgb(200, 0, 0);
+    margin-top: 35vh;
+    padding: 20px;
+}
+
+.footer_sekzioa{
+    flex: 1;
+    justify-content:space-between;
+    box-sizing: border-box;
+    padding: 20px;
+    gap: 10px;
+}
+
+.footer_sekzioa:nth-child(2){
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer_sekzioa:nth-child(3) table{
+    margin-left: auto;
+}
+
+.footer_link{
+    display: flex;
+    text-decoration: none;
+    color: black; 
+    height: 50px;
+    border-radius: 50px;
+}
+
+.footer_link.instagram{
+    border-radius: 25px;
+}
+
+.footer_link:hover{
+    box-shadow: 0px 10px 13px #000000;
+}
+
+.footer_table{
+    text-decoration: none;
+    color: black;
+    margin-left: auto;
+}
+
+.footer_table:hover{
+    text-decoration: underline;
+}
