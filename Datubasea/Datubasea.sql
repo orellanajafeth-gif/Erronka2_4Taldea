@@ -1,4 +1,4 @@
-CREATE DATABASE IF NOT EXISTS streaming;
+CREATE DATABASE streaming;
 USE streaming;
 
 -- PLANA
