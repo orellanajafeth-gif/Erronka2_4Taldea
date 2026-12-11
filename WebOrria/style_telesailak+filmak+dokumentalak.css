@@ -7,17 +7,20 @@
 
 .row{
     display: flex;
-    gap: 10%;
+    flex-wrap: wrap;
+    justify-content: space-around;
     padding: 65px 40px;
 }
 
 .box{
     display: flex;
     flex: 0 0 250px;
+    margin-top: 50px;
     border-radius: 10px;
     background-color: #000000;
     box-shadow: 0px 10px 13px #b00000;   
-    transition: 0.3s;  
+    transition: 0.3s;
+    z-index: 10;
 }
 
 .box:hover{
