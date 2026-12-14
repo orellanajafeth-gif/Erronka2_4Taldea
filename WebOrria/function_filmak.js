@@ -4,7 +4,7 @@ var peli3 = document.getElementById("peli3");
 var peli4 = document.getElementById("peli4");
 
 peli1.addEventListener("click", () => {
-    var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu harpidetza?"));
+    var hilabete = Number(prompt("Zenbat hilabeterako nahi duzu filma?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
         var ordaindu = 10 * hilabete;
         alert("10 * "+ hilabete + "= " + ordaindu + "€")
@@ -14,7 +14,7 @@ peli1.addEventListener("click", () => {
     });
 
 peli2.addEventListener("click", () => {
-    var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu harpidetza?"));
+    var hilabete = Number(prompt("Zenbat hilabeterako nahi duzu filma?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
         var ordaindu = 10 * hilabete;
         alert("10 * "+ hilabete + "= " + ordaindu + "€")
@@ -24,7 +24,7 @@ peli2.addEventListener("click", () => {
     });
 
 peli3.addEventListener("click", () => {
-    var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu harpidetza?"));
+    var hilabete = Number(prompt("Zenbat hilabeterako nahi duzu filma?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
         var ordaindu = 10 * hilabete;
         alert("10 * "+ hilabete + "= " + ordaindu + "€")
@@ -34,7 +34,7 @@ peli3.addEventListener("click", () => {
     });
 
 peli4.addEventListener("click", () => {
-    var hilabete1 = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu filma?"));
+    var hilabete1 = Number(prompt("Zenbat hilabeterako nahi duzu alokatu filma?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
         var ordaindu = 10 * hilabete1;
         alert("10 * "+ hilabete + "= " + ordaindu + "€")

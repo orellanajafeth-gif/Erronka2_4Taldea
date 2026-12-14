@@ -4,7 +4,7 @@ var tel3 = document.getElementById("tel3");
 var tel4 = document.getElementById("tel4");
 
 tel1.addEventListener("click", () => {
-    var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu filma?"));
+    var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu telesaila?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
         var ordaindu = 10 * hilabete;
         alert("10 * "+ hilabete + " = " + ordaindu + "€")
@@ -14,7 +14,7 @@ tel1.addEventListener("click", () => {
     });
 
 tel2.addEventListener("click", () => {
-    var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu filma?"));
+    var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu telesaila?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
         var ordaindu = 10 * hilabete;
         alert("10 * "+ hilabete + " = " + ordaindu + "€")
@@ -24,7 +24,7 @@ tel2.addEventListener("click", () => {
     });
 
 tel3.addEventListener("click", () => {
-    var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu filma?"));
+    var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu telesaila?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
         var ordaindu = 10 * hilabete;
         alert("10 * "+ hilabete + " = " + ordaindu + "€")
@@ -34,7 +34,7 @@ tel3.addEventListener("click", () => {
     });
 
 tel4.addEventListener("click", () => {
-    var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu filma?"));
+    var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu telesaila?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
         var ordaindu = 10 * hilabete;
         alert("10 * "+ hilabete + " = " + ordaindu + "€")
