@@ -26,14 +26,14 @@ HTML erabili dugu orrien egitura definitzeko. Erabilitako elementu eta atributu 
 
 - **Dokumentuaren oinarria:** `<!DOCTYPE html>`, `<html lang="en">`, `<head>`, `<body>`, `<meta charset="UTF-8">`, `<meta name="viewport">` eta `<title>`.
 - **Fitxategi estiloak lotzeko:** `<link rel="stylesheet" href="style.css">` eta `<link rel="stylesheet" href="style_telesailak+filmak+dokumentalak+Harpidetza.css">`. Bi CSS fitxategi lotu ditugu: orokorra eta orri-multzoarena.
-- **Fitxategi scriptak lotzeko:** `<script src="function_filmak.js"></script>`, `body`-aren amaieran, DOM-a kargatuta egon dadin.
+- **Fitxategi scriptak lotzeko:** `<script src="function_filmak.js"></script>`.
 - **Edukiontzien antolaketa:** `<div>` (`navbar`, `row`, `footer_sekzioa`) eta `<main>` elementuak (eduki nagusia eta footer-a).
-- **Nabigazioa:** `<ul>`, `<li>` eta `<a>` elementuak, orri desberdinak lotzeko (`index.html`, `filmak.html`, `telesailak.html`, `dokumentalak.html`, `Harpidetza.html`).
+- **Nabigazioa:** `<ul>`, `<li>` eta `<a>` elementuak, orri desberdinak lotzeko (`index.html`, `filmak.html`, `telesailak.html`, `dokumentalak.html`, `harpidetza.html`).
 - **Izenburuak:** `<h2>` orriaren izenburuarako eta `<h3>` eduki bakoitzaren izenerako.
 - **Irudiak:** `<img>` elementua atzeko irudia, logoa, azalak, harpidetza-ikonoak eta sare sozialen ikonoak txertatzeko.
-- **Botoiak:** `<button>` elementua, film, telesail, dokumental eta harpidetza bakoitza klik egiteko elementu bihurtzeko.
+- **Botoiak:** `<button>` elementua, film, telesail, dokumental eta harpidetza bakoitza klik egiteko.
 - **Taula:** `<table>`, `<tr>` eta `<td>` elementuak footer-eko laguntza-loturak ordenatzeko.
-- **Testua:** `<p>` elementua enpresaren izena, leloa eta copyright-a idazteko.
+- **Testua:** `<p>` elementua paragrafoak idazteko.
 - **Kanpo loturak:** `target="_blank"` atributua, YouTube, Google eta Instagram orri berri batean irekitzeko.
 - **Identifikatzaileak:** `id` atributua JavaScript-ek botoiak aurkitzeko (`peli1`, `tel1`, `dok1`, `basiko`, `premium`, `familiarra`).
 - **Klaseak:** `class` atributua elementuei estiloa emateko (`fondo`, `navbar`, `navbar_lista`, `link`, `navbar1`, `navbar_img`, `dok_titulo`, `row`, `box`, `box_img`, `footer`, `footer_sekzioa`, `footer_link`, `footer_table`).
@@ -103,7 +103,7 @@ JavaScript erabili dugu orriei funtzionalitatea emateko: edukia (filma, telesail
 **Erabilitako kontzeptu nagusiak:**
 
 - **Aldagaiak:** `var`, elementuak gordetzeko (`var peli1 = ...`) eta kalkuluen emaitzak gordetzeko (`hilabete`, `ordaindu`).
-- **DOM-a atzitzea:** `document.getElementById()`, HTML-ko botoiak `id`-aren bidez aurkitzeko.
+- **Document:** `document.getElementById()`, HTML-ko botoiak `id`-aren bidez aurkitzeko.
 - **Gertaerak:** `addEventListener("click", ...)`, botoian klik egitean kodea exekutatzeko.
 - **Arrow function-ak:** `() => { ... }`, gertaera bakoitzaren funtzioa idazteko.
 - **Erabiltzailearekin elkarrekintza:** `prompt()` hilabete kopurua eskatzeko eta `alert()` emaitza erakusteko.
@@ -124,7 +124,7 @@ JavaScript erabili dugu orriei funtzionalitatea emateko: edukia (filma, telesail
 
 1. Erabiltzaileak botoi batean egiten du klik.
 2. `prompt()` leihoak hilabete kopurua eskatzen du.
-3. Balioa zenbaki oso positiboa bada, prezioa kalkulatzen da (`prezioa * hilabete`) eta `alert()` bidez erakusten da (adibidez: `10 * 3 = 30€`).
+3. Balioa zenbaki osoa eta positiboa bada, prezioa kalkulatzen da (`prezioa * hilabete`) eta `alert()` bidez erakusten da (adibidez: `10 * 3 = 30€`).
 4. Bestela, errore-mezu bat erakusten da: *"Sartu zenbaki positibo osoak."*
 
 ---
