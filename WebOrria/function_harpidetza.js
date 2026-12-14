@@ -29,6 +29,4 @@ familiarra.addEventListener("click", () => {
        } else {
         alert("Sartu zenbaki positibo osoak.");
        }
-    })
-
-    
+    })   

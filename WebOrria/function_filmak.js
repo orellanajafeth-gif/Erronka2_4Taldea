@@ -14,7 +14,7 @@ peli1.addEventListener("click", () => {
     });
 
 peli2.addEventListener("click", () => {
-    var hilabete = Number(prompt("Zenbat hilabeterako nahi duzu filma?"));
+    var hilabete = Number(prompt("Zenbat hilabeterako nahi duzu alokatu filma?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
         var ordaindu = 10 * hilabete;
         alert("10 * "+ hilabete + "= " + ordaindu + "€")
@@ -24,7 +24,7 @@ peli2.addEventListener("click", () => {
     });
 
 peli3.addEventListener("click", () => {
-    var hilabete = Number(prompt("Zenbat hilabeterako nahi duzu filma?"));
+    var hilabete = Number(prompt("Zenbat hilabeterako nahi duzu alokatu filma?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
         var ordaindu = 10 * hilabete;
         alert("10 * "+ hilabete + "= " + ordaindu + "€")
