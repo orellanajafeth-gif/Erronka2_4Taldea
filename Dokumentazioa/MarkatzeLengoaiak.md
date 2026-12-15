@@ -10,7 +10,7 @@ title: Markatze Lengoaiak
 Proiektu honen weborria **HTML**, **CSS** eta **JavaScript** erabiliz garatu dugu, beste liburutegi edo framework-ik gabe. Streaming plataforma baten orriak sortu ditugu: **Filmak**, **Telesailak**, **Dokumentalak** eta **Harpidetza**. Orri guztiek egitura bera dute (nabigazio-barra, eduki nagusia eta footer-a), eta fitxategi hauek erabiltzen dituzte:
 
 - **HTML:** `index.html`, `filmak.html`, `telesailak.html`, `dokumentalak.html` eta `harpidetza.html` (egitura).
-- **CSS:** `style.css` (orri guztientzako estilo orokorra) eta `orokorra_style.css` (lau orrientzako estilo partekatua).
+- **CSS:** `style.css` eta `orokorra_style.css`.
 - **JavaScript:** `function_filmak.js`, `function_telesailak.js`, `function_dokumentalak.js` eta `function_harpidetza.js` (prezioen kalkulua).
 
 ![markatzeirudia1](IMG_Dokumentazioa/markatzeirudia1.png)
@@ -24,11 +24,11 @@ Proiektu honen weborria **HTML**, **CSS** eta **JavaScript** erabiliz garatu dug
 
 HTML erabili dugu orrien egitura definitzeko. Erabilitako elementu eta atributu nagusiak:
 
-- **Dokumentuaren oinarria:** `<!DOCTYPE html>`, `<html lang="en">`, `<head>`, `<body>`, `<meta charset="UTF-8">`, `<meta name="viewport">` eta `<title>`.
-- **Fitxategi estiloak lotzeko:** `<link rel="stylesheet" href="style.css">` eta `<link rel="stylesheet" href="orokorra_style.css">`. Bi CSS fitxategi lotu ditugu: orokorra eta orri-multzoarena.
+- **Dokumentuaren oinarria:** `<head>` eta `<body>`.
+- **Fitxategi estiloak lotzeko:** `<link rel="stylesheet" href="style.css">` eta `<link rel="stylesheet" href="orokorra_style.css">`. 
 - **Fitxategi scriptak lotzeko:** `<script src="function_filmak.js"></script>`.
 - **Edukiontzien antolaketa:** `<div>` (`navbar`, `row`, `footer_sekzioa`) eta `<main>` elementuak (eduki nagusia eta footer-a).
-- **Nabigazioa:** `<ul>`, `<li>` eta `<a>` elementuak, orri desberdinak lotzeko (`index.html`, `filmak.html`, `telesailak.html`, `dokumentalak.html`, `harpidetza.html`).
+- **Nabigazioa:** `<ul>`, `<li>` eta `<a>` elementuak, orri desberdinak lotzeko.
 - **Izenburuak:** `<h2>` orriaren izenburuarako eta `<h3>` eduki bakoitzaren izenerako.
 - **Irudiak:** `<img>` elementua atzeko irudia, logoa, azalak, harpidetza-ikonoak eta sare sozialen ikonoak txertatzeko.
 - **Botoiak:** `<button>` elementua, film, telesail, dokumental eta harpidetza bakoitza klik egiteko.
@@ -36,7 +36,7 @@ HTML erabili dugu orrien egitura definitzeko. Erabilitako elementu eta atributu 
 - **Testua:** `<p>` elementua paragrafoak idazteko.
 - **Kanpo loturak:** `target="_blank"` atributua, YouTube, Google eta Instagram orri berri batean irekitzeko.
 - **Identifikatzaileak:** `id` atributua JavaScript-ek botoiak aurkitzeko (`peli1`, `tel1`, `dok1`, `basiko`, `premium`, `familiarra`).
-- **Klaseak:** `class` atributua elementuei estiloa emateko (`fondo`, `navbar`, `navbar_lista`, `link`, `navbar1`, `navbar_img`, `dok_titulo`, `row`, `box`, `box_img`, `footer`, `footer_sekzioa`, `footer_link`, `footer_table`).
+- **Klaseak:** `class` atributua elementuei estiloa emateko.
 
 **Orrien edukia:**
 
