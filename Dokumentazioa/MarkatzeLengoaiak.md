@@ -9,8 +9,8 @@ title: Markatze Lengoaiak
 
 Proiektu honen weborria **HTML**, **CSS** eta **JavaScript** erabiliz garatu dugu, beste liburutegi edo framework-ik gabe. Streaming plataforma baten orriak sortu ditugu: **Filmak**, **Telesailak**, **Dokumentalak** eta **Harpidetza**. Orri guztiek egitura bera dute (nabigazio-barra, eduki nagusia eta footer-a), eta fitxategi hauek erabiltzen dituzte:
 
-- **HTML:** `filmak.html`, `telesailak.html`, `dokumentalak.html` eta `harpidetza.html` (egitura).
-- **CSS:** `style.css` (orri guztientzako estilo orokorra) eta `style_telesailak+filmak+dokumentalak+harpidetza.css` (lau orrientzako estilo partekatua).
+- **HTML:** `index.html`, `filmak.html`, `telesailak.html`, `dokumentalak.html` eta `harpidetza.html` (egitura).
+- **CSS:** `style.css` (orri guztientzako estilo orokorra) eta `orokorra_style.css` (lau orrientzako estilo partekatua).
 - **JavaScript:** `function_filmak.js`, `function_telesailak.js`, `function_dokumentalak.js` eta `function_harpidetza.js` (prezioen kalkulua).
 
 ![markatzeirudia1](IMG_Dokumentazioa/markatzeirudia1.png)
@@ -25,7 +25,7 @@ Proiektu honen weborria **HTML**, **CSS** eta **JavaScript** erabiliz garatu dug
 HTML erabili dugu orrien egitura definitzeko. Erabilitako elementu eta atributu nagusiak:
 
 - **Dokumentuaren oinarria:** `<!DOCTYPE html>`, `<html lang="en">`, `<head>`, `<body>`, `<meta charset="UTF-8">`, `<meta name="viewport">` eta `<title>`.
-- **Fitxategi estiloak lotzeko:** `<link rel="stylesheet" href="style.css">` eta `<link rel="stylesheet" href="style_telesailak+filmak+dokumentalak+Harpidetza.css">`. Bi CSS fitxategi lotu ditugu: orokorra eta orri-multzoarena.
+- **Fitxategi estiloak lotzeko:** `<link rel="stylesheet" href="style.css">` eta `<link rel="stylesheet" href="orokorra_style.css">`. Bi CSS fitxategi lotu ditugu: orokorra eta orri-multzoarena.
 - **Fitxategi scriptak lotzeko:** `<script src="function_filmak.js"></script>`.
 - **Edukiontzien antolaketa:** `<div>` (`navbar`, `row`, `footer_sekzioa`) eta `<main>` elementuak (eduki nagusia eta footer-a).
 - **Nabigazioa:** `<ul>`, `<li>` eta `<a>` elementuak, orri desberdinak lotzeko (`index.html`, `filmak.html`, `telesailak.html`, `dokumentalak.html`, `harpidetza.html`).
@@ -73,7 +73,7 @@ CSS erabili dugu orrien diseinua eta itxura definitzeko.
 **CSS fitxategien banaketa:**
 
 - **`style.css`:** orri guztien oinarria (`body`, atzeko irudia, nabigazio-barra eta footer-a).
-- **`style_telesailak+filmak+dokumentalak+harpidetza.css`:** lau orrietan errepikatzen den edukiaren diseinua (`.dok_titulo`, `.row`, `.box`, `.box_img`).
+- **`orokorra_style.css`:** lau orrietan errepikatzen den edukiaren diseinua (`.dok_titulo`, `.row`, `.box`, `.box_img`).
 
 Horrela, estilo bera berrerabiltzen dugu eta ez dugu kodea errepikatu behar.
 
@@ -150,19 +150,19 @@ JavaScript erabili dugu orriei funtzionalitatea emateko: edukia (filma, telesail
 |   └── style.css
 ├── filmak.html
 |   ├── style.css
-|   ├── style_telesailak+filmak+dokumentalak+harpidetza.css
+|   ├── orokorra_style.css
 |   └── function_filmak.js
 ├── telesailak.html
 |   ├── style.css
-|   ├── style_telesailak+filmak+dokumentalak+harpidetza.css
+|   ├── orokorra_style.css
 |   └── function_telesailak.js
 ├── dokumentalak.html
 |   ├── style.css
-|   ├── style_telesailak+filmak+dokumentalak+harpidetza.css
+|   ├── orokorra_style.css
 |   └── function_dokumentalak.js
 ├── harpidetza.html
 |   ├── style.css
-|   ├── style_telesailak+filmak+dokumentalak+harpidetza.css
+|   ├── orokorra_style.css
 |   └── function_harpidetza.js
 └── IMG/
 ```
