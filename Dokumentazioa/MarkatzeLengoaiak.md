@@ -9,7 +9,7 @@ title: Markatze Lengoaiak
 
 Proiektu honen weborria **HTML**, **CSS** eta **JavaScript** erabiliz garatu dugu, beste liburutegi edo framework-ik gabe. Streaming plataforma baten orriak sortu ditugu: **Filmak**, **Telesailak**, **Dokumentalak** eta **Harpidetza**. Orri guztiek egitura bera dute (nabigazio-barra, eduki nagusia eta footer-a), eta fitxategi hauek erabiltzen dituzte:
 
-- **HTML:** `filmak.html`, `telesailak.html`, `dokumentalak.html` eta `Harpidetza.html` (egitura).
+- **HTML:** `filmak.html`, `telesailak.html`, `dokumentalak.html` eta `harpidetza.html` (egitura).
 - **CSS:** `style.css` (orri guztientzako estilo orokorra) eta `style_telesailak+filmak+dokumentalak+harpidetza.css` (lau orrientzako estilo partekatua).
 - **JavaScript:** `function_filmak.js`, `function_telesailak.js`, `function_dokumentalak.js` eta `function_harpidetza.js` (prezioen kalkulua).
 
