@@ -99,6 +99,8 @@ body{
     box-sizing: border-box;
     padding: 20px;
     gap: 10px;
+    font-weight: bold;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .footer_sekzioa:nth-child(2){
