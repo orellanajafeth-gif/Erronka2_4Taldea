@@ -6,8 +6,8 @@ var peli4 = document.getElementById("peli4");
 peli1.addEventListener("click", () => {
     var hilabete = Number(prompt("Zenbat hilabeterako nahi duzu filma?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
-        var ordaindu = 10 * hilabete;
-        alert("10 * "+ hilabete + "= " + ordaindu + "€")
+        var ordaindu = 2 + hilabete;
+        alert(hilabete + " + 2 = " + ordaindu + "€")
        } else {
         alert("Sartu zenbaki positibo osoak.");
        }
@@ -16,8 +16,8 @@ peli1.addEventListener("click", () => {
 peli2.addEventListener("click", () => {
     var hilabete = Number(prompt("Zenbat hilabeterako nahi duzu alokatu filma?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
-        var ordaindu = 10 * hilabete;
-        alert("10 * "+ hilabete + "= " + ordaindu + "€")
+        var ordaindu = 2 + hilabete;
+        alert(hilabete + " + 2 = " + ordaindu + "€")
        } else {
         alert("Sartu zenbaki positibo osoak.");
        }
@@ -26,18 +26,18 @@ peli2.addEventListener("click", () => {
 peli3.addEventListener("click", () => {
     var hilabete = Number(prompt("Zenbat hilabeterako nahi duzu alokatu filma?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
-        var ordaindu = 10 * hilabete;
-        alert("10 * "+ hilabete + "= " + ordaindu + "€")
+        var ordaindu = 2 + hilabete;
+        alert(hilabete + " + 2 = " + ordaindu + "€")
        } else {
         alert("Sartu zenbaki positibo osoak.");
        }
     });
 
 peli4.addEventListener("click", () => {
-    var hilabete1 = Number(prompt("Zenbat hilabeterako nahi duzu alokatu filma?"));
+    var hilabete = Number(prompt("Zenbat hilabeterako nahi duzu alokatu filma?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
-        var ordaindu = 10 * hilabete1;
-        alert("10 * "+ hilabete + "= " + ordaindu + "€")
+        var ordaindu = 2 + hilabete;
+        alert(hilabete + " + 2 = " + ordaindu + "€")
        } else {
         alert("Sartu zenbaki positibo osoak.");
        }

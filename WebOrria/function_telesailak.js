@@ -6,8 +6,8 @@ var tel4 = document.getElementById("tel4");
 tel1.addEventListener("click", () => {
     var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu telesaila?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
-        var ordaindu = 10 * hilabete;
-        alert("10 * "+ hilabete + " = " + ordaindu + "€")
+        var ordaindu = (hilabete * hilabete) + hilabete + 2;
+        alert(hilabete + "^2 + " + hilabete + " + 2 " + "= " + ordaindu + "€")
        } else {
         alert("Sartu zenbaki positibo osoak.");
        }
@@ -16,8 +16,8 @@ tel1.addEventListener("click", () => {
 tel2.addEventListener("click", () => {
     var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu telesaila?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
-        var ordaindu = 10 * hilabete;
-        alert("10 * "+ hilabete + " = " + ordaindu + "€")
+        var ordaindu = (hilabete * hilabete) + hilabete + 2;
+        alert(hilabete + "^2 + " + hilabete + " + 2 " + "= " + ordaindu + "€")
        } else {
         alert("Sartu zenbaki positibo osoak.");
        }
@@ -26,8 +26,8 @@ tel2.addEventListener("click", () => {
 tel3.addEventListener("click", () => {
     var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu telesaila?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
-        var ordaindu = 10 * hilabete;
-        alert("10 * "+ hilabete + " = " + ordaindu + "€")
+        var ordaindu = (hilabete * hilabete) + hilabete + 2;
+        alert(hilabete + "^2 + " + hilabete + " + 2 " + "= " + ordaindu + "€")
        } else {
         alert("Sartu zenbaki positibo osoak.");
        }
@@ -36,8 +36,8 @@ tel3.addEventListener("click", () => {
 tel4.addEventListener("click", () => {
     var hilabete = Number(prompt ("Zenbat hilabeterako nahi duzu alokatu telesaila?"));
     if (Number.isInteger(hilabete) && hilabete > 0) {
-        var ordaindu = 10 * hilabete;
-        alert("10 * "+ hilabete + " = " + ordaindu + "€")
+        var ordaindu = (hilabete * hilabete) + hilabete + 2;
+        alert(hilabete + "^2 + " + hilabete + " + 2 " + "= " + ordaindu + "€")
        } else {
         alert("Sartu zenbaki positibo osoak.");
        }
