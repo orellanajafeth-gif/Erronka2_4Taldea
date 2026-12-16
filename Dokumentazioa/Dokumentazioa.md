@@ -589,3 +589,22 @@ HAVING COUNT(*) > 10;
 | 16.c | 3 | JOIN, GROUP BY, COUNT, HAVING, ORDER BY |
 | 16.d | 3 | JOIN, GROUP BY, COUNT |
 | 16.e | 3 | JOIN, GROUP BY, COUNT, HAVING |
+
+## 8.   Nabigatzailetik sartu Datubasera
+
+**Nabigatzailetik sartzeko lehenengo xampp/apache/conf/extra joan.**
+
+![alt](Datubase_Kapturak/xamp.png)
+
+**Gero editatu httpd-xampp.conf eta beherago aldatu "Require local" - "Require ip 192.168.70.0/24"**
+
+![alt](Datubase_Kapturak/require1.png)
+
+![alt](Datubase_Kapturak/require2.png)
+
+**Azkenetik nabigatzailera joan eta datu-basea dagoen ekipoaren IPa (http://192.168.70.212/phpmyadmin)**
+
+![alt](Datubase_Kapturak/Nabigatzailea.png)
+
+![alt](Datubase_Kapturak/Egiaztapena.png)
+
