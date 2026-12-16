@@ -176,3 +176,435 @@ Hemen irudiak:
 
 ![alt](Datubase_Kapturak/Adimen_Artifiziala_Datuak12.png)
 
+## 7. Kontsultak
+ 
+Atal honetan "ERRONKAKO KONTSULTAK 2026" dokumentuko kontsulta guztiak azaltzen dira. Kontsulta bakoitzeko hiru gauza jarri dira: **SQL sententzia**, **exekuzioaren ebidentzia (pantaila-kaptura)** eta **konplexutasuna** (erabilitako taulak eta tresnak).
+ 
+Kapturak `Datubase_Kapturak` karpetan gorde dira (`Kontsulta1.png`, `Kontsulta2.png`...).
+ 
+### 7.1 Kontsultak egiteko datu-basean egindako aldaketak
+ 
+Jatorrizko diseinuan `HARPIDETZA` taulak ez zuen erabiltzailearekin loturarik, eta ez zegoen prezioen daturik. Gainera, `IKUSI` taulak ikustaldiaren hasiera soilik gordetzen zuen. Beraz, 6-13 kontsultak egiteko hiru aldaketa egin dira:
+ 
+**1. Prezioa `PLANA` taulan** (prezioa planaren datua da, ez harpidetza bakoitzarena):
+ 
+```sql
+ALTER TABLE PLANA ADD Prezioa DECIMAL(6,2) NOT NULL DEFAULT 0;
+ 
+UPDATE PLANA SET Prezioa = 5.99  WHERE ID_PLANA = 1;  -- Basikoa
+UPDATE PLANA SET Prezioa = 10.99 WHERE ID_PLANA = 2;  -- Estandarra
+UPDATE PLANA SET Prezioa = 17.99 WHERE ID_PLANA = 3;  -- Premium
+```
+ 
+**2. Harpidetza erabiltzailearekin lotu** (NAN kanpo-gako berria `HARPIDETZA` taulan):
+ 
+```sql
+ALTER TABLE HARPIDETZA
+  ADD NAN VARCHAR(15) NULL,
+  ADD CONSTRAINT harpidetza_ibfk_2 FOREIGN KEY (NAN) REFERENCES ERABILTZAILEA(NAN);
+ 
+UPDATE HARPIDETZA SET NAN = '11245123D' WHERE ID_HARPIDETZA = 1;
+UPDATE HARPIDETZA SET NAN = '14443850B' WHERE ID_HARPIDETZA = 2;
+UPDATE HARPIDETZA SET NAN = '13405927D' WHERE ID_HARPIDETZA = 3;
+UPDATE HARPIDETZA SET NAN = '18629549D' WHERE ID_HARPIDETZA = 4;
+UPDATE HARPIDETZA SET NAN = '18629549D' WHERE ID_HARPIDETZA = 5;
+UPDATE HARPIDETZA SET NAN = '23203533Y' WHERE ID_HARPIDETZA = 6;
+UPDATE HARPIDETZA SET NAN = '26376341X' WHERE ID_HARPIDETZA = 7;
+UPDATE HARPIDETZA SET NAN = '16561596D' WHERE ID_HARPIDETZA = 8;
+UPDATE HARPIDETZA SET NAN = '43689519F' WHERE ID_HARPIDETZA = 9;
+UPDATE HARPIDETZA SET NAN = '34568398L' WHERE ID_HARPIDETZA = 10;
+UPDATE HARPIDETZA SET NAN = '25629378H' WHERE ID_HARPIDETZA = 11;
+UPDATE HARPIDETZA SET NAN = '30111687H' WHERE ID_HARPIDETZA = 12;
+UPDATE HARPIDETZA SET NAN = '14443850B' WHERE ID_HARPIDETZA = 13;
+UPDATE HARPIDETZA SET NAN = '43689519F' WHERE ID_HARPIDETZA = 14;
+UPDATE HARPIDETZA SET NAN = '11245123D' WHERE ID_HARPIDETZA = 15;
+```
+ 
+Harpidetza bakoitza bere erabiltzailearen planarekin bat datorren planari esleitu zaio. Erabiltzaile batzuek bi harpidetza dituzte, 8. eta 9. kontsultek emaitzak itzul ditzaten (harpidetza bakarrarekin inork ez luke 20 € gaindituko).
+ 
+**3. Ikustaldiaren amaiera-ordua `IKUSI` taulan** (`TIMESTAMPDIFF` erabili ahal izateko):
+ 
+```sql
+ALTER TABLE IKUSI ADD Amaiera DATETIME NULL;
+ 
+-- Filmak: hasiera + iraupena
+UPDATE IKUSI i
+JOIN PELIKULAK pe ON pe.ID_EDUKIAK = i.ID_EDUKIAK
+SET i.Amaiera = DATE_ADD(i.Bistaratzeko, INTERVAL pe.Iraupena_min MINUTE);
+ 
+-- Dokumentalak
+UPDATE IKUSI i
+JOIN DOKU dk ON dk.ID_EDUKIAK = i.ID_EDUKIAK
+SET i.Amaiera = DATE_ADD(i.Bistaratzeko, INTERVAL dk.Iraupena_min MINUTE);
+ 
+-- Serieen kapituluak (45 minutu ezarri dira, serieek ez baitute iraupenik)
+UPDATE IKUSI i
+JOIN EDUKIAK e ON e.ID_EDUKIAK = i.ID_EDUKIAK
+SET i.Amaiera = DATE_ADD(i.Bistaratzeko, INTERVAL 45 MINUTE)
+WHERE e.Mota = 'SERIEA';
+```
+ 
+### 7.2 Kontsultak eta ebidentziak
+ 
+#### 1. Serieei buruzko informazioa
+ 
+Seriearen edukia, denboraldia eta kapituluaren izena erakusten ditu. `KAPITULOAK` taulak `Izena` eremua bakarrik du, beraz kapituluaren xehetasun gisa hori erakusten da.
+ 
+```sql
+SELECT e.ID_EDUKIAK, k.Izena, d.Zenbakia, e.Izenburua
+FROM edukiak e
+JOIN denboraldiak d ON d.ID_EDUKIAK = e.ID_EDUKIAK
+JOIN kapituloak k ON k.ID_DENBORALDIA = d.ID_DENBORALDIA;
+```
+ 
+Emaitza: 208 errenkada (kapitulu guztiak).
+ 
+![alt](Datubase_Kapturak/Kontsulta1.png)
+ 
+**Konplexutasuna:** 3 taula (EDUKIAK, DENBORALDIAK, KAPITULOAK), 2 JOIN.
+ 
+#### 2. Erabiltzaile bakoitzaren ikustaldi kopuru totala
+ 
+```sql
+SELECT p.NAN, COUNT(*) AS ikustaldiak
+FROM perfil p
+JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
+GROUP BY p.NAN;
+```
+ 
+Emaitza: 53 erabiltzaile, bakoitzaren ikustaldi kopuruarekin (adib. 34568398L: 9).
+ 
+![alt](Datubase_Kapturak/Kontsulta2.png)
+ 
+**Konplexutasuna:** 2 taula (PERFIL, IKUSI), JOIN, GROUP BY, COUNT. Erabiltzaile bat hainbat profiletan ager daitekeenez, NAN bidez taldekatzen da, ez profil bidez.
+ 
+#### 3. Ikusienak: bost eduki ikusienak
+ 
+```sql
+SELECT e.ID_EDUKIAK, e.Izenburua, COUNT(*) AS ikustaldiak
+FROM edukiak e
+JOIN ikusi i ON i.ID_EDUKIAK = e.ID_EDUKIAK
+GROUP BY e.ID_EDUKIAK, e.Izenburua
+ORDER BY ikustaldiak DESC
+LIMIT 5;
+```
+ 
+Emaitza: *Gaueko Albistegia* (6), *Los hijos del viento* (6), *Los ultimos pastores* (5), *Los vigilantes del faro* (5) eta *El ultimo verano* (4).
+ 
+![alt](Datubase_Kapturak/Kontsulta3.png)
+ 
+**Konplexutasuna:** 2 taula, JOIN, GROUP BY, COUNT, ORDER BY DESC, LIMIT.
+ 
+#### 4. 0 ikustaldi dituzten edukiak
+ 
+```sql
+SELECT ID_EDUKIAK, Izenburua
+FROM edukiak
+WHERE ID_EDUKIAK NOT IN (SELECT ID_EDUKIAK FROM ikusi);
+```
+ 
+Emaitza: 10 eduki ikusi gabe. Beraz, **ez da eduki berririk sartu behar izan**, eskatu bezala (adib. *El camino del norte*, *El tren de medianoche*, *Euskara Bizirik*...).
+ 
+![alt](Datubase_Kapturak/Kontsulta4.png)
+ 
+**Konplexutasuna:** 2 taula, azpikontsulta (`NOT IN`).
+ 
+#### 5. Plan bakoitzeko ikustaldi kopurua
+ 
+```sql
+SELECT u.ID_PLANA, COUNT(*) AS ikustaldiak
+FROM erabiltzailea u
+JOIN perfil p ON p.NAN = u.NAN
+JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
+GROUP BY u.ID_PLANA;
+```
+ 
+Emaitza: 1. plana: 32, 2. plana: 44, 3. plana: 44.
+ 
+![alt](Datubase_Kapturak/Kontsulta5.png)
+ 
+**Konplexutasuna:** 3 taula (ERABILTZAILEA, PERFIL, IKUSI), 2 JOIN, GROUP BY, COUNT.
+ 
+#### 6. Harpidetza kadukatua duten erabiltzaileak
+ 
+```sql
+SELECT u.NAN, u.Izena, u.Abizena, h.Amaiera_data
+FROM erabiltzailea u
+JOIN harpidetza h ON h.NAN = u.NAN
+WHERE h.Amaiera_data < CURDATE();
+```
+ 
+Emaitza: 8 harpidetza kadukatu. `Amaiera_data` hutsik dagoen harpidetzak (aktiboak) ez dira agertzen, `NULL < CURDATE()` ez baita egia. Beraz, ez da erabiltzaile berririk sartu behar izan.
+ 
+![alt](Datubase_Kapturak/Kontsulta6.png)
+ 
+**Konplexutasuna:** 2 taula, JOIN, WHERE, `CURDATE()`.
+ 
+#### 7. Azken hiru hilabeteetan suskripzioetan gastatutakoa
+ 
+`MONTH` funtziorik gabe: azken 3 hilabeteetan indarrean egon diren harpidetzak kontatzen dira (amaiera-datarik ez dutenak edo 2026-09-15etik aurrera amaitu direnak).
+ 
+```sql
+SELECT h.NAN, SUM(pl.Prezioa) AS guztira
+FROM harpidetza h
+JOIN plana pl ON pl.ID_PLANA = h.ID_PLANA
+WHERE h.Amaiera_data IS NULL OR h.Amaiera_data >= '2026-09-15'
+GROUP BY h.NAN;
+```
+ 
+Emaitza: 6 erabiltzaile (adib. 11245123D: 35,98 €).
+ 
+![alt](Datubase_Kapturak/Kontsulta7.png)
+ 
+**Konplexutasuna:** 2 taula, JOIN, WHERE, OR, `IS NULL`, GROUP BY, SUM.
+ 
+#### 8. 20 € baino gehiago gastatu dutenak
+ 
+```sql
+SELECT h.NAN, SUM(pl.Prezioa) AS guztira
+FROM harpidetza h
+JOIN plana pl ON pl.ID_PLANA = h.ID_PLANA
+GROUP BY h.NAN
+HAVING SUM(pl.Prezioa) > 20;
+```
+ 
+Emaitza: 11245123D (35,98 €), 18629549D (35,98 €) eta 43689519F (21,98 €).
+ 
+![alt](Datubase_Kapturak/Kontsulta8.png)
+ 
+**Konplexutasuna:** 2 taula, JOIN, GROUP BY, SUM, HAVING (baldintza batura baten gainean).
+ 
+#### 9. 20 € baino gehiago eta abizena A edo B letraz hasten bada
+ 
+```sql
+SELECT u.NAN, u.Abizena, SUM(pl.Prezioa) AS guztira
+FROM erabiltzailea u
+JOIN harpidetza h ON h.NAN = u.NAN
+JOIN plana pl ON pl.ID_PLANA = h.ID_PLANA
+WHERE u.Abizena LIKE 'A%' OR u.Abizena LIKE 'B%'
+GROUP BY u.NAN, u.Abizena
+HAVING SUM(pl.Prezioa) > 20;
+```
+ 
+Emaitza: Agirre (35,98 €), Aranburu (35,98 €) eta Bengoetxea (21,98 €).
+ 
+![alt](Datubase_Kapturak/Kontsulta9.png)
+ 
+**Konplexutasuna:** 3 taula (ERABILTZAILEA, HARPIDETZA, PLANA), 2 JOIN, WHERE, LIKE, OR, GROUP BY, SUM, HAVING.
+ 
+#### 10. Plataforman ikusitako minutu kopuru totala
+ 
+`TIMESTAMPDIFF` erabiltzen da hasiera eta amaiera orduen arteko minutuak kalkulatzeko (ikus 7.1 atala, `Amaiera` zutabea).
+ 
+```sql
+SELECT SUM(TIMESTAMPDIFF(MINUTE, Bistaratzeko, Amaiera)) AS minutuak
+FROM ikusi;
+```
+ 
+Emaitza: 10533 minutu.
+ 
+![alt](Datubase_Kapturak/Kontsulta10.png)
+ 
+**Konplexutasuna:** 1 taula, `TIMESTAMPDIFF`, SUM.
+ 
+#### 11. Erabiltzaile bakoitzak ikusitako minutuak
+ 
+```sql
+SELECT p.NAN, SUM(TIMESTAMPDIFF(MINUTE, i.Bistaratzeko, i.Amaiera)) AS minutuak
+FROM perfil p
+JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
+GROUP BY p.NAN;
+```
+ 
+Emaitza: 53 erabiltzaile, bakoitzaren minutuekin.
+ 
+![alt](Datubase_Kapturak/Kontsulta11.png)
+ 
+**Konplexutasuna:** 2 taula, JOIN, GROUP BY, SUM, `TIMESTAMPDIFF`.
+ 
+#### 12. Telebista gehien ikusi duen erabiltzailea
+ 
+```sql
+SELECT SUM(TIMESTAMPDIFF(MINUTE, i.Bistaratzeko, i.Amaiera)) AS minutuak
+FROM perfil p
+JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
+GROUP BY p.NAN
+ORDER BY minutuak DESC
+LIMIT 1;
+```
+ 
+Emaitza: 727 minutu (34568398L erabiltzailea).
+ 
+![alt](Datubase_Kapturak/Kontsulta12.png)
+ 
+**Konplexutasuna:** 2 taula, JOIN, GROUP BY, SUM, `TIMESTAMPDIFF`, ORDER BY DESC, LIMIT 1.
+ 
+#### 13. Telebista gutxien ikusi duen erabiltzailea
+ 
+```sql
+SELECT SUM(TIMESTAMPDIFF(MINUTE, i.Bistaratzeko, i.Amaiera)) AS minutuak
+FROM perfil p
+JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
+GROUP BY p.NAN
+ORDER BY minutuak ASC
+LIMIT 1;
+```
+ 
+Emaitza: 45 minutu (44739729Z erabiltzailea). Ikustaldirik ez duten erabiltzaileak ez dira kontatzen, `JOIN` erabili delako.
+ 
+![alt](Datubase_Kapturak/Kontsulta13.png)
+ 
+**Konplexutasuna:** 2 taula, JOIN, GROUP BY, SUM, `TIMESTAMPDIFF`, ORDER BY ASC, LIMIT 1.
+ 
+#### 14. Erabiltzaile bakoitzak ikusitako eduki ezberdinak
+ 
+```sql
+SELECT p.NAN, COUNT(DISTINCT i.ID_EDUKIAK) AS eduki_ezberdinak
+FROM perfil p
+JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
+GROUP BY p.NAN;
+```
+ 
+`DISTINCT` erabiltzen da eduki bera hainbat aldiz ikusi bada, behin bakarrik kontatzeko (adib. 34568398L: 9 ikustaldi, baina 8 eduki ezberdin).
+ 
+![alt](Datubase_Kapturak/Kontsulta14.png)
+ 
+**Konplexutasuna:** 2 taula, JOIN, GROUP BY, `COUNT(DISTINCT ...)`.
+ 
+#### 15. Eduki motaren araberako ikustaldiak
+ 
+Datu-baseak `EDUKIAK.Mota` eremua duenez, datu hau zuzenean atera daiteke.
+ 
+```sql
+SELECT e.Mota, COUNT(*) AS ikustaldiak
+FROM ikusi i
+JOIN edukiak e ON e.ID_EDUKIAK = i.ID_EDUKIAK
+GROUP BY e.Mota;
+```
+ 
+Emaitza: PELIKULA: 53, DOKU: 32, SERIEA: 35.
+ 
+![alt](Datubase_Kapturak/Kontsulta15.png)
+ 
+**Konplexutasuna:** 2 taula, JOIN, GROUP BY, COUNT.
+ 
+### 7.3 Sortutako beste 5 kontsultak (gutxienez 3 taulakoak)
+ 
+#### 16.a Ikustaldiak profil motaren arabera
+ 
+```sql
+SELECT p.Mota, COUNT(*) AS ikustaldiak
+FROM perfil p
+JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
+JOIN edukiak e ON e.ID_EDUKIAK = i.ID_EDUKIAK
+GROUP BY p.Mota
+ORDER BY ikustaldiak DESC;
+```
+ 
+![alt](Datubase_Kapturak/Kontsulta16a.png)
+ 
+**Konplexutasuna:** 3 taula (PERFIL, IKUSI, EDUKIAK), 2 JOIN, GROUP BY, COUNT, ORDER BY.
+ 
+#### 16.b Haur profilek +18 edukiak ikusi dituzten kasuak
+ 
+```sql
+SELECT p.ID_PERFIL, u.Izena, e.Izenburua
+FROM perfil p
+JOIN erabiltzailea u ON u.NAN = p.NAN
+JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
+JOIN edukiak e ON e.ID_EDUKIAK = i.ID_EDUKIAK
+WHERE p.Mota = 'Haurra' AND e.Adin_sailkapena = '+18';
+```
+ 
+![alt](Datubase_Kapturak/Kontsulta16b.png)
+ 
+**Konplexutasuna:** 4 taula (PERFIL, ERABILTZAILEA, IKUSI, EDUKIAK), 3 JOIN, WHERE, AND.
+ 
+#### 16.c Ikustaldi gehien dituzten zuzendariak
+ 
+```sql
+SELECT pe.Zuzendaria, COUNT(*) AS ikustaldiak
+FROM pelikulak pe
+JOIN edukiak e ON e.ID_EDUKIAK = pe.ID_EDUKIAK
+JOIN ikusi i ON i.ID_EDUKIAK = e.ID_EDUKIAK
+GROUP BY pe.Zuzendaria
+HAVING COUNT(*) >= 2
+ORDER BY ikustaldiak DESC;
+```
+ 
+![alt](Datubase_Kapturak/Kontsulta16c.png)
+ 
+**Konplexutasuna:** 3 taula (PELIKULAK, EDUKIAK, IKUSI), 2 JOIN, GROUP BY, COUNT, HAVING, ORDER BY.
+ 
+#### 16.d Dokumentalen ikustaldiak gaiaren arabera
+ 
+```sql
+SELECT dk.Gaia, COUNT(*) AS ikustaldiak
+FROM doku dk
+JOIN edukiak e ON e.ID_EDUKIAK = dk.ID_EDUKIAK
+JOIN ikusi i ON i.ID_EDUKIAK = e.ID_EDUKIAK
+GROUP BY dk.Gaia;
+```
+ 
+![alt](Datubase_Kapturak/Kontsulta16d.png)
+ 
+**Konplexutasuna:** 3 taula (DOKU, EDUKIAK, IKUSI), 2 JOIN, GROUP BY, COUNT.
+ 
+#### 16.e 10 kapitulu baino gehiago dituzten serieak
+ 
+```sql
+SELECT e.Izenburua, COUNT(*) AS kapitulu_kopurua
+FROM edukiak e
+JOIN denboraldiak d ON d.ID_EDUKIAK = e.ID_EDUKIAK
+JOIN kapituloak k ON k.ID_DENBORALDIA = d.ID_DENBORALDIA
+GROUP BY e.ID_EDUKIAK, e.Izenburua
+HAVING COUNT(*) > 10;
+```
+ 
+![alt](Datubase_Kapturak/Kontsulta16e.png)
+ 
+**Konplexutasuna:** 3 taula (EDUKIAK, DENBORALDIAK, KAPITULOAK), 2 JOIN, GROUP BY, COUNT, HAVING.
+ 
+### 7.4 Konplexutasunaren laburpena
+ 
+| Kontsulta | Taulak | Tresnak |
+|---|---|---|
+| 1 | 3 | JOIN |
+| 2 | 2 | JOIN, GROUP BY, COUNT |
+| 3 | 2 | JOIN, GROUP BY, COUNT, ORDER BY, LIMIT |
+| 4 | 2 | Azpikontsulta, NOT IN |
+| 5 | 3 | JOIN, GROUP BY, COUNT |
+| 6 | 2 | JOIN, WHERE, CURDATE |
+| 7 | 2 | JOIN, WHERE, OR, IS NULL, GROUP BY, SUM |
+| 8 | 2 | JOIN, GROUP BY, SUM, HAVING |
+| 9 | 3 | JOIN, WHERE, LIKE, OR, GROUP BY, SUM, HAVING |
+| 10 | 1 | TIMESTAMPDIFF, SUM |
+| 11 | 2 | JOIN, GROUP BY, SUM, TIMESTAMPDIFF |
+| 12 | 2 | JOIN, GROUP BY, SUM, TIMESTAMPDIFF, ORDER BY, LIMIT |
+| 13 | 2 | JOIN, GROUP BY, SUM, TIMESTAMPDIFF, ORDER BY, LIMIT |
+| 14 | 2 | JOIN, GROUP BY, COUNT DISTINCT |
+| 15 | 2 | JOIN, GROUP BY, COUNT |
+| 16.a | 3 | JOIN, GROUP BY, COUNT, ORDER BY |
+| 16.b | 4 | JOIN, WHERE, AND |
+| 16.c | 3 | JOIN, GROUP BY, COUNT, HAVING, ORDER BY |
+| 16.d | 3 | JOIN, GROUP BY, COUNT |
+| 16.e | 3 | JOIN, GROUP BY, COUNT, HAVING |
+
+## 8.   Nabigatzailetik sartu Datubasera
+
+**Nabigatzailetik sartzeko lehenengo xampp/apache/conf/extra joan.**
+
+![alt](Datubase_Kapturak/xamp.png)
+
+**Gero editatu httpd-xampp.conf eta beherago aldatu "Require local" - "Require ip 192.168.70.0/24"**
+
+![alt](Datubase_Kapturak/require1.png)
+
+![alt](Datubase_Kapturak/require2.png)
+
+**Azkenetik nabigatzailera joan eta datu-basea dagoen ekipoaren IPa (http://192.168.70.212/phpmyadmin)**
+
+![alt](Datubase_Kapturak/Nabigatzailea.png)
+
+![alt](Datubase_Kapturak/Egiaztapena.png)
+
