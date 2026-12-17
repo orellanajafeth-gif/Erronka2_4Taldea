@@ -202,10 +202,27 @@ Beste baldintza batzuk ere bermatu dira:
 
 - `Amaiera` beti `Bistaratzeko` baino geroagokoa da. Filmen eta dokumentalen kasuan iraupen osoa da, eta serieen kasuan 45 minutu.
 - Erabiltzaile batek ez du bi ikustaldi aldi berean (bere perfil guztiak kontuan hartuta).
-- 60 edukiak gutxienez behin ikusi dira.
+- Hasierako 60 edukiak gutxienez behin ikusi dira. Gainera, 3 eduki berri gehitu dira (2 film eta dokumental bat) ikustaldirik gabe, 4. kontsultak emaitzak itzul ditzan.
 - Ikustaldien datak 2026ko irailaren 1etik abenduaren 15era bitartekoak dira.
 
-Taulen egitura ez da aldatu (`CREATE` sententziak berdinak dira): `HARPIDETZA`, `IKUSI` eta `KAPITULOAK` taulen datuak bakarrik aldatu dira. Emaitza `streaming_final.sql` fitxategia da. Zuzenketen ondoren, datu-basea errorerik gabe inportatzen da (kanpo-gakoekin) eta egiaztapen-kontsulta guztiek 0 akats itzultzen dituzte.
+Taulen egitura ez da aldatu (`CREATE` sententziak berdinak dira): `HARPIDETZA`, `IKUSI` eta `KAPITULOAK` taulen datuak aldatu dira, eta `EDUKIAK`, `PELIKULAK` eta `DOKU` tauletan 3 eduki berri gehitu dira. Emaitza `streaming_final.sql` fitxategia da. Zuzenketen ondoren, datu-basea errorerik gabe inportatzen da (kanpo-gakoekin) eta egiaztapen-kontsulta guztiek 0 akats itzultzen dituzte.
+
+### 6.3 Kontsultengatik egin behar izan ditugun aldaketa gehiago
+
+Datuak zuzendu ondoren kontsultak probatu genituen, eta batzuek ez zuten daturik ematen. Horregatik, Adimen Artifizialari beste bi eskaera egin genizkion:
+
+- Prompt 3 (4. kontsultaren komentarioarekin): "Kontsulta honek ez du daturik ematen"
+- Prompt 4: "Probatu gainerako kontsultak, gauza bera gertatzen den ikusteko, aldaketa guztiak orain egin ditzagun"
+
+Adimen Artifizialak 21 kontsultak exekutatu zituen datu-base berrian, eta ondorengo arazoak aurkitu eta konpondu zituen:
+
+| Arazoa | Zer gertatzen zen | Egindako aldaketa |
+|---|---|---|
+| 4. kontsulta (0 ikustaldi dituzten edukiak) | 0 errenkada itzultzen zituen, eduki guztiak ikusita zeudelako | 3 eduki berri gehitu dira ikustaldirik gabe: 2 film (*Ilargiaren Alde Iluna* eta *El archivo perdido*) eta dokumental bat (*Mendietako Oroitzapenak*). `EDUKIAK`, `PELIKULAK` eta `DOKU` tauletan |
+| 3. kontsulta (bost eduki ikusienak) | Bosgarren postuan berdinketa zegoen (76 ikustaldi, bi seriek), beraz emaitza alda zitekeen | Ikustaldi bat *Lapurren Hiria* seriatik *Hospital Central Norte* seriara mugitu da, eta orain bosgarren postua garbia da |
+| 16.b kontsulta (haur-profilak eta +18 edukiak) | 0 errenkada itzultzen ditu | Ez da aldatu: egiaztapen-kontsulta bat da eta 0 errenkada espero zen emaitza da, haur-profilek ez baitute +18 edukirik ikusten. Dokumentuan azaldu da |
+
+Gainera, kontsulta gehienen emaitzak (2, 3, 5-15) berriro kalkulatu dira, eta dokumentuko testuak datu berriekin eguneratu dira. Kontsulten SQL sententziak ez dira aldatu.
 
 ## 7. Kontsultak
  
@@ -251,7 +268,7 @@ UPDATE HARPIDETZA SET NAN = '43689519F' WHERE ID_HARPIDETZA = 14;
 UPDATE HARPIDETZA SET NAN = '11245123D' WHERE ID_HARPIDETZA = 15;
 ```
  
-Harpidetza bakoitza bere erabiltzailearen planarekin bat datorren planari esleitu zaio. Erabiltzaile batzuek bi harpidetza dituzte, 8. eta 9. kontsultek emaitzak itzul ditzaten (harpidetza bakarrarekin inork ez luke 20 € gaindituko).
+Harpidetza bakoitza bere erabiltzailearen planarekin bat datorren planari esleitu zaio. Erabiltzaile guztiek gutxienez harpidetza bat dute, eta batzuek hainbat (kadukatuak eta berritzeak), 8. eta 9. kontsultek emaitzak itzul ditzaten (harpidetza bakarrarekin inork ez luke 20 € gaindituko). Aurreko 15 harpidetzez gain, beste 56 gehitu dira (16-71), NAN-arekin zuzenean `streaming_final.sql` fitxategian, beraz guztira 71 harpidetza daude.
  
 **3. Ikustaldiaren amaiera-ordua `IKUSI` taulan** (`TIMESTAMPDIFF` erabili ahal izateko):
  
@@ -303,7 +320,7 @@ JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
 GROUP BY p.NAN;
 ```
  
-Emaitza: 53 erabiltzaile, bakoitzaren ikustaldi kopuruarekin (adib. 34568398L: 9).
+Emaitza: 60 erabiltzaile, denek gutxienez 40 ikustaldirekin (adib. 11245123D: 82).
  
 ![alt](Datubase_Kapturak/Kontsulta2.png)
  
@@ -320,7 +337,7 @@ ORDER BY ikustaldiak DESC
 LIMIT 5;
 ```
  
-Emaitza: *Gaueko Albistegia* (6), *Los hijos del viento* (6), *Los ultimos pastores* (5), *Los vigilantes del faro* (5) eta *El ultimo verano* (4).
+Emaitza: *Gaueko Albistegia* (92), *Los viernes de Ane* (83), *Bizilagunak* (78), *La residencia* (77) eta *Detectives del Cantabrico* (76).
  
 ![alt](Datubase_Kapturak/Kontsulta3.png)
  
@@ -334,7 +351,7 @@ FROM edukiak
 WHERE ID_EDUKIAK NOT IN (SELECT ID_EDUKIAK FROM ikusi);
 ```
  
-Emaitza: 10 eduki ikusi gabe. Beraz, **ez da eduki berririk sartu behar izan**, eskatu bezala (adib. *El camino del norte*, *El tren de medianoche*, *Euskara Bizirik*...).
+Emaitza: 3 eduki ikusi gabe (*Ilargiaren Alde Iluna*, *El archivo perdido* eta *Mendietako Oroitzapenak*). Hasierako datuetan eduki guztiak ikusita zeuden, beraz kontsulta honek emaitzarik izan zezan 3 eduki berri sartu dira (2 film eta dokumental bat) `streaming_final.sql` fitxategian.
  
 ![alt](Datubase_Kapturak/Kontsulta4.png)
  
@@ -350,7 +367,7 @@ JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
 GROUP BY u.ID_PLANA;
 ```
  
-Emaitza: 1. plana: 32, 2. plana: 44, 3. plana: 44.
+Emaitza: 1. plana: 978, 2. plana: 1030, 3. plana: 1002.
  
 ![alt](Datubase_Kapturak/Kontsulta5.png)
  
@@ -365,7 +382,7 @@ JOIN harpidetza h ON h.NAN = u.NAN
 WHERE h.Amaiera_data < CURDATE();
 ```
  
-Emaitza: 8 harpidetza kadukatu. `Amaiera_data` hutsik dagoen harpidetzak (aktiboak) ez dira agertzen, `NULL < CURDATE()` ez baita egia. Beraz, ez da erabiltzaile berririk sartu behar izan.
+Emaitza: 11 harpidetza kadukatu, 8 erabiltzailerenak (14443850B, 18629549D eta 43689519F erabiltzaileek bi kadukatu dituzte). `Amaiera_data` hutsik dagoen harpidetzak (aktiboak) ez dira agertzen, `NULL < CURDATE()` ez baita egia. Erabiltzaile guztiek harpidetza aktibo bat dute gaur egun, beraz kadukatuak historikoak dira. Ez da erabiltzaile berririk sartu behar izan.
  
 ![alt](Datubase_Kapturak/Kontsulta6.png)
  
@@ -383,7 +400,7 @@ WHERE h.Amaiera_data IS NULL OR h.Amaiera_data >= '2026-09-15'
 GROUP BY h.NAN;
 ```
  
-Emaitza: 6 erabiltzaile (adib. 11245123D: 35,98 €).
+Emaitza: 60 erabiltzaile (adib. 11245123D: 17,99 €).
  
 ![alt](Datubase_Kapturak/Kontsulta7.png)
  
@@ -399,7 +416,7 @@ GROUP BY h.NAN
 HAVING SUM(pl.Prezioa) > 20;
 ```
  
-Emaitza: 11245123D (35,98 €), 18629549D (35,98 €) eta 43689519F (21,98 €).
+Emaitza: 6 erabiltzaile: 11245123D (35,98 €), 13405927D (35,98 €), 16561596D (21,98 €), 18629549D (53,97 €), 30111687H (21,98 €) eta 43689519F (32,97 €).
  
 ![alt](Datubase_Kapturak/Kontsulta8.png)
  
@@ -417,7 +434,7 @@ GROUP BY u.NAN, u.Abizena
 HAVING SUM(pl.Prezioa) > 20;
 ```
  
-Emaitza: Agirre (35,98 €), Aranburu (35,98 €) eta Bengoetxea (21,98 €).
+Emaitza: Agirre (35,98 €), Aranburu (53,97 €) eta Bengoetxea (32,97 €).
  
 ![alt](Datubase_Kapturak/Kontsulta9.png)
  
@@ -432,7 +449,7 @@ SELECT SUM(TIMESTAMPDIFF(MINUTE, Bistaratzeko, Amaiera)) AS minutuak
 FROM ikusi;
 ```
  
-Emaitza: 10533 minutu.
+Emaitza: 237083 minutu.
  
 ![alt](Datubase_Kapturak/Kontsulta10.png)
  
@@ -447,7 +464,7 @@ JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
 GROUP BY p.NAN;
 ```
  
-Emaitza: 53 erabiltzaile, bakoitzaren minutuekin.
+Emaitza: 60 erabiltzaile, bakoitzaren minutuekin (adib. 11245123D: 6943).
  
 ![alt](Datubase_Kapturak/Kontsulta11.png)
  
@@ -464,7 +481,7 @@ ORDER BY minutuak DESC
 LIMIT 1;
 ```
  
-Emaitza: 727 minutu (34568398L erabiltzailea).
+Emaitza: 10173 minutu (29114289S erabiltzailea).
  
 ![alt](Datubase_Kapturak/Kontsulta12.png)
  
@@ -481,7 +498,7 @@ ORDER BY minutuak ASC
 LIMIT 1;
 ```
  
-Emaitza: 45 minutu (44739729Z erabiltzailea). Ikustaldirik ez duten erabiltzaileak ez dira kontatzen, `JOIN` erabili delako.
+Emaitza: 2818 minutu (16561596D erabiltzailea). Erabiltzaile guztiek ikustaldiak dituztenez, `JOIN`-ak ez du inor baztertzen.
  
 ![alt](Datubase_Kapturak/Kontsulta13.png)
  
@@ -496,7 +513,7 @@ JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
 GROUP BY p.NAN;
 ```
  
-`DISTINCT` erabiltzen da eduki bera hainbat aldiz ikusi bada, behin bakarrik kontatzeko (adib. 34568398L: 9 ikustaldi, baina 8 eduki ezberdin).
+`DISTINCT` erabiltzen da eduki bera hainbat aldiz ikusi bada, behin bakarrik kontatzeko (adib. 11245123D: 82 ikustaldi, baina 46 eduki ezberdin).
  
 ![alt](Datubase_Kapturak/Kontsulta14.png)
  
@@ -513,7 +530,7 @@ JOIN edukiak e ON e.ID_EDUKIAK = i.ID_EDUKIAK
 GROUP BY e.Mota;
 ```
  
-Emaitza: PELIKULA: 53, DOKU: 32, SERIEA: 35.
+Emaitza: PELIKULA: 1028, DOKU: 649, SERIEA: 1333.
  
 ![alt](Datubase_Kapturak/Kontsulta15.png)
  
@@ -546,6 +563,8 @@ JOIN ikusi i ON i.ID_PERFIL = p.ID_PERFIL
 JOIN edukiak e ON e.ID_EDUKIAK = i.ID_EDUKIAK
 WHERE p.Mota = 'Haurra' AND e.Adin_sailkapena = '+18';
 ```
+ 
+Emaitza: 0 errenkada. Hau da espero zen emaitza: egiaztapen-kontsulta bat da, eta ez dago haur-perfilik +18 edukirik ikusi duenik (datuak koherenteak dira).
  
 ![alt](Datubase_Kapturak/Kontsulta16b.png)
  
