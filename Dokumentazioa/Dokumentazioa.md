@@ -176,6 +176,37 @@ Hemen irudiak:
 
 ![alt](Datubase_Kapturak/Adimen_Artifiziala_Datuak12.png)
 
+### 6.1 Izandako arazoa: erabiltzaile bakoitzeko gutxienez 40 ikustaldi
+
+Aurreko eskaeran Adimen Artifizialari datuak eskatu genizkion (50 erabiltzaile, 50 eduki eta 50 ikusi baino gehiago), baina esatea ahaztu zitzaigun beste baldintza bat: **erabiltzaile bakoitzak gutxienez 40 ikustaldi (`Bistaratzeko`) izan behar ditu**. Ondorioz, sortutako `IKUSI` taulak 120 erregistro bakarrik zituen, eta erabiltzaile bakoitzak 0 eta 9 ikustaldi artean zituen. Beraz, baldintza ez zen betetzen.
+
+Arazoa konpontzeko, datu-basearen fitxategia (`streaming.sql`) erantsi eta bigarren eskaera egin genion:
+
+- Prompt 2 (`streaming.sql` fitxategia erantsita): "Esatea ahaztu zitzaidan, erabiltzaile bakoitzak gutxienez 40 Bistaratzeko izan behar ditu. Hartu datu-basea eta egin beharrezko aldaketak dena ondo bat etor dadin, inolako akatsik gabe"
+
+### 6.2 Adimen Artifizialak aurkitutako arazoak eta egindako zuzenketak
+
+Adimen Artifizialak datu-basea probatu zuen (MariaDB zerbitzari batean inportatuta eta kontsultekin egiaztatuta). Ikustaldi gutxiegiez gain, datuetan beste akats batzuk aurkitu zituen eta guztiak zuzendu zituen:
+
+| Arazoa | Jatorrizko datuetan | Zuzenketa |
+|---|---|---|
+| Ikustaldi gutxiegi | Erabiltzaile guztiek 40 ikustaldi baino gutxiago zituzten (0-9) | `IKUSI` taula 120 erregistrotik 3.010era pasa da. Erabiltzaile guztiek 40-125 ikustaldi dituzte, eta perfil guztiek gutxienez 40 |
+| Harpidetzarik gabeko erabiltzaileak | 60 erabiltzaileetatik 49k ez zuten harpidetzarik | Erabiltzaile guztiek harpidetza aktibo bat dute, bere `ID_PLANA`-rekin bat datorren planarekin |
+| Prezio okerrak | 13 harpidetzak `Prezioa = 0.00` zuten | Harpidetza bakoitzaren prezioa bere planaren prezioarekin bat dator |
+| Harpidetza gainjarriak | 3 kasutan, erabiltzaile batek bi harpidetza aldi berean zituen | Gainjarriak moztu dira, eta iraungitako harpidetzen ondoren berritzeak gehitu dira (`HARPIDETZA` taula 15 erregistrotik 71ra pasa da) |
+| Harpidetzarik gabeko ikustaldiak | 120 ikustaldietatik 95 harpidetza aktiborik gabe egin ziren | Ikustaldi guztiak harpidetza aktibo baten barruan daude |
+| Adinari ez egokitutako edukiak | 8 ikustaldi ez ziren egokiak perfilarentzat (`Haurra` perfilak +12, +16 edo +18 edukiak, eta `Nerabea` perfilak +18 edukiak) | Ikustaldi horiek kendu dira eta egokiak sartu dira: `Haurra` perfilak +0 eta +7 bakarrik ikusten ditu, eta `Nerabea` perfilak +16 arte |
+| Kapitulu-izen errepikatuak | 31 denboraldietan izen bera zuten kapituluak | 34 izen aldatu dira, denboraldi bakoitzean izen ezberdinak izan daitezen |
+
+Beste baldintza batzuk ere bermatu dira:
+
+- `Amaiera` beti `Bistaratzeko` baino geroagokoa da. Filmen eta dokumentalen kasuan iraupen osoa da, eta serieen kasuan 45 minutu.
+- Erabiltzaile batek ez du bi ikustaldi aldi berean (bere perfil guztiak kontuan hartuta).
+- 60 edukiak gutxienez behin ikusi dira.
+- Ikustaldien datak 2026ko irailaren 1etik abenduaren 15era bitartekoak dira.
+
+Taulen egitura ez da aldatu (`CREATE` sententziak berdinak dira): `HARPIDETZA`, `IKUSI` eta `KAPITULOAK` taulen datuak bakarrik aldatu dira. Emaitza `streaming_final.sql` fitxategia da. Zuzenketen ondoren, datu-basea errorerik gabe inportatzen da (kanpo-gakoekin) eta egiaztapen-kontsulta guztiek 0 akats itzultzen dituzte.
+
 ## 7. Kontsultak
  
 Atal honetan "ERRONKAKO KONTSULTAK 2026" dokumentuko kontsulta guztiak azaltzen dira. Kontsulta bakoitzeko hiru gauza jarri dira: **SQL sententzia**, **exekuzioaren ebidentzia (pantaila-kaptura)** eta **konplexutasuna** (erabilitako taulak eta tresnak).
