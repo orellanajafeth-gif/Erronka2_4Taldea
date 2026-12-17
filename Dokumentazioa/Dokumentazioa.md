@@ -307,7 +307,7 @@ JOIN kapituloak k ON k.ID_DENBORALDIA = d.ID_DENBORALDIA;
  
 Emaitza: 208 errenkada (kapitulu guztiak).
  
-![alt](Datubase_Kapturak/Kontsulta1.png)
+![alt](Datubase_Kapturak/K1.png)
  
 **Konplexutasuna:** 3 taula (EDUKIAK, DENBORALDIAK, KAPITULOAK), 2 JOIN.
  
@@ -322,7 +322,7 @@ GROUP BY p.NAN;
  
 Emaitza: 60 erabiltzaile, denek gutxienez 40 ikustaldirekin (adib. 11245123D: 82).
  
-![alt](Datubase_Kapturak/Kontsulta2.png)
+![alt](Datubase_Kapturak/K2.png)
  
 **Konplexutasuna:** 2 taula (PERFIL, IKUSI), JOIN, GROUP BY, COUNT. Erabiltzaile bat hainbat profiletan ager daitekeenez, NAN bidez taldekatzen da, ez profil bidez.
  
@@ -339,7 +339,7 @@ LIMIT 5;
  
 Emaitza: *Gaueko Albistegia* (92), *Los viernes de Ane* (83), *Bizilagunak* (78), *La residencia* (77) eta *Detectives del Cantabrico* (76).
  
-![alt](Datubase_Kapturak/Kontsulta3.png)
+![alt](Datubase_Kapturak/K3.png)
  
 **Konplexutasuna:** 2 taula, JOIN, GROUP BY, COUNT, ORDER BY DESC, LIMIT.
  
@@ -353,7 +353,7 @@ WHERE ID_EDUKIAK NOT IN (SELECT ID_EDUKIAK FROM ikusi);
  
 Emaitza: 3 eduki ikusi gabe (*Ilargiaren Alde Iluna*, *El archivo perdido* eta *Mendietako Oroitzapenak*). Hasierako datuetan eduki guztiak ikusita zeuden, beraz kontsulta honek emaitzarik izan zezan 3 eduki berri sartu dira (2 film eta dokumental bat) `streaming_final.sql` fitxategian.
  
-![alt](Datubase_Kapturak/Kontsulta4.png)
+![alt](Datubase_Kapturak/K4.png)
  
 **Konplexutasuna:** 2 taula, azpikontsulta (`NOT IN`).
  
@@ -369,7 +369,7 @@ GROUP BY u.ID_PLANA;
  
 Emaitza: 1. plana: 978, 2. plana: 1030, 3. plana: 1002.
  
-![alt](Datubase_Kapturak/Kontsulta5.png)
+![alt](Datubase_Kapturak/K5.png)
  
 **Konplexutasuna:** 3 taula (ERABILTZAILEA, PERFIL, IKUSI), 2 JOIN, GROUP BY, COUNT.
  
@@ -384,7 +384,7 @@ WHERE h.Amaiera_data < CURDATE();
  
 Emaitza: 11 harpidetza kadukatu, 8 erabiltzailerenak (14443850B, 18629549D eta 43689519F erabiltzaileek bi kadukatu dituzte). `Amaiera_data` hutsik dagoen harpidetzak (aktiboak) ez dira agertzen, `NULL < CURDATE()` ez baita egia. Erabiltzaile guztiek harpidetza aktibo bat dute gaur egun, beraz kadukatuak historikoak dira. Ez da erabiltzaile berririk sartu behar izan.
  
-![alt](Datubase_Kapturak/Kontsulta6.png)
+![alt](Datubase_Kapturak/K6.png)
  
 **Konplexutasuna:** 2 taula, JOIN, WHERE, `CURDATE()`.
  
@@ -402,7 +402,7 @@ GROUP BY h.NAN;
  
 Emaitza: 60 erabiltzaile (adib. 11245123D: 17,99 €).
  
-![alt](Datubase_Kapturak/Kontsulta7.png)
+![alt](Datubase_Kapturak/K7.png)
  
 **Konplexutasuna:** 2 taula, JOIN, WHERE, OR, `IS NULL`, GROUP BY, SUM.
  
@@ -418,7 +418,7 @@ HAVING SUM(pl.Prezioa) > 20;
  
 Emaitza: 6 erabiltzaile: 11245123D (35,98 €), 13405927D (35,98 €), 16561596D (21,98 €), 18629549D (53,97 €), 30111687H (21,98 €) eta 43689519F (32,97 €).
  
-![alt](Datubase_Kapturak/Kontsulta8.png)
+![alt](Datubase_Kapturak/K8.png)
  
 **Konplexutasuna:** 2 taula, JOIN, GROUP BY, SUM, HAVING (baldintza batura baten gainean).
  
@@ -436,7 +436,7 @@ HAVING SUM(pl.Prezioa) > 20;
  
 Emaitza: Agirre (35,98 €), Aranburu (53,97 €) eta Bengoetxea (32,97 €).
  
-![alt](Datubase_Kapturak/Kontsulta9.png)
+![alt](Datubase_Kapturak/K9.png)
  
 **Konplexutasuna:** 3 taula (ERABILTZAILEA, HARPIDETZA, PLANA), 2 JOIN, WHERE, LIKE, OR, GROUP BY, SUM, HAVING.
  
@@ -451,7 +451,7 @@ FROM ikusi;
  
 Emaitza: 237083 minutu.
  
-![alt](Datubase_Kapturak/Kontsulta10.png)
+![alt](Datubase_Kapturak/K10.png)
  
 **Konplexutasuna:** 1 taula, `TIMESTAMPDIFF`, SUM.
  
@@ -466,7 +466,7 @@ GROUP BY p.NAN;
  
 Emaitza: 60 erabiltzaile, bakoitzaren minutuekin (adib. 11245123D: 6943).
  
-![alt](Datubase_Kapturak/Kontsulta11.png)
+![alt](Datubase_Kapturak/K11.png)
  
 **Konplexutasuna:** 2 taula, JOIN, GROUP BY, SUM, `TIMESTAMPDIFF`.
  
@@ -483,7 +483,7 @@ LIMIT 1;
  
 Emaitza: 10173 minutu (29114289S erabiltzailea).
  
-![alt](Datubase_Kapturak/Kontsulta12.png)
+![alt](Datubase_Kapturak/K12.png)
  
 **Konplexutasuna:** 2 taula, JOIN, GROUP BY, SUM, `TIMESTAMPDIFF`, ORDER BY DESC, LIMIT 1.
  
@@ -500,7 +500,7 @@ LIMIT 1;
  
 Emaitza: 2818 minutu (16561596D erabiltzailea). Erabiltzaile guztiek ikustaldiak dituztenez, `JOIN`-ak ez du inor baztertzen.
  
-![alt](Datubase_Kapturak/Kontsulta13.png)
+![alt](Datubase_Kapturak/K13.png)
  
 **Konplexutasuna:** 2 taula, JOIN, GROUP BY, SUM, `TIMESTAMPDIFF`, ORDER BY ASC, LIMIT 1.
  
@@ -515,7 +515,7 @@ GROUP BY p.NAN;
  
 `DISTINCT` erabiltzen da eduki bera hainbat aldiz ikusi bada, behin bakarrik kontatzeko (adib. 11245123D: 82 ikustaldi, baina 46 eduki ezberdin).
  
-![alt](Datubase_Kapturak/Kontsulta14.png)
+![alt](Datubase_Kapturak/K14.png)
  
 **Konplexutasuna:** 2 taula, JOIN, GROUP BY, `COUNT(DISTINCT ...)`.
  
@@ -532,7 +532,7 @@ GROUP BY e.Mota;
  
 Emaitza: PELIKULA: 1028, DOKU: 649, SERIEA: 1333.
  
-![alt](Datubase_Kapturak/Kontsulta15.png)
+![alt](Datubase_Kapturak/K15.png)
  
 **Konplexutasuna:** 2 taula, JOIN, GROUP BY, COUNT.
  
@@ -549,7 +549,7 @@ GROUP BY p.Mota
 ORDER BY ikustaldiak DESC;
 ```
  
-![alt](Datubase_Kapturak/Kontsulta16a.png)
+![alt](Datubase_Kapturak/K16a.png)
  
 **Konplexutasuna:** 3 taula (PERFIL, IKUSI, EDUKIAK), 2 JOIN, GROUP BY, COUNT, ORDER BY.
  
@@ -566,7 +566,7 @@ WHERE p.Mota = 'Haurra' AND e.Adin_sailkapena = '+18';
  
 Emaitza: 0 errenkada. Hau da espero zen emaitza: egiaztapen-kontsulta bat da, eta ez dago haur-perfilik +18 edukirik ikusi duenik (datuak koherenteak dira).
  
-![alt](Datubase_Kapturak/Kontsulta16b.png)
+![alt](Datubase_Kapturak/K16b.png)
  
 **Konplexutasuna:** 4 taula (PERFIL, ERABILTZAILEA, IKUSI, EDUKIAK), 3 JOIN, WHERE, AND.
  
@@ -582,7 +582,7 @@ HAVING COUNT(*) >= 2
 ORDER BY ikustaldiak DESC;
 ```
  
-![alt](Datubase_Kapturak/Kontsulta16c.png)
+![alt](Datubase_Kapturak/K16c.png)
  
 **Konplexutasuna:** 3 taula (PELIKULAK, EDUKIAK, IKUSI), 2 JOIN, GROUP BY, COUNT, HAVING, ORDER BY.
  
@@ -596,7 +596,7 @@ JOIN ikusi i ON i.ID_EDUKIAK = e.ID_EDUKIAK
 GROUP BY dk.Gaia;
 ```
  
-![alt](Datubase_Kapturak/Kontsulta16d.png)
+![alt](Datubase_Kapturak/K16d.png)
  
 **Konplexutasuna:** 3 taula (DOKU, EDUKIAK, IKUSI), 2 JOIN, GROUP BY, COUNT.
  
@@ -611,7 +611,7 @@ GROUP BY e.ID_EDUKIAK, e.Izenburua
 HAVING COUNT(*) > 10;
 ```
  
-![alt](Datubase_Kapturak/Kontsulta16e.png)
+![alt](Datubase_Kapturak/K16e.png)
  
 **Konplexutasuna:** 3 taula (EDUKIAK, DENBORALDIAK, KAPITULOAK), 2 JOIN, GROUP BY, COUNT, HAVING.
  
