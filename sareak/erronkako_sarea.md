@@ -1,6 +1,6 @@
 # Erronkako sarea
 
-![Erronkako sarea](irudiak/00_azala.png)
+<img src="irudiak/00_azala.png" alt="Erronkako sarea" width="500">
 
 ## Aurkibidea
 
@@ -13,7 +13,7 @@
 
 ## Sare mapa
 
-![Sare mapa](irudiak/01_sare_mapa.png)
+<img src="irudiak/01_sare_mapa.png" alt="Sare mapa" width="600">
 
 ---
 
@@ -30,7 +30,7 @@ Hau da gure LAN-eko nodo zentrala esate baterako. Zerbitzari sarea eta gure best
 - 32 − 7 = 25 da sarearen maskara
 - **192.168.40.0/25**
 
-![IT LAN gateway-a](irudiak/02_it_gateway.png)
+<img src="irudiak/02_it_gateway.png" alt="IT LAN gateway-a" width="300">
 
 ### Bezeroak gateway-a
 
@@ -41,17 +41,17 @@ Honek bezeroen sarea kudeatzen du. Mikrotik-era konektatzen da …40.5 IP-az eta
 - 32 − 5 = 27 da sarearen maskara
 - **192.168.20.0/27**
 
-![Bezeroak gateway: WAN](irudiak/05_bezeroak_wan.png)
+<img src="irudiak/05_bezeroak_wan.png" alt="Bezeroak gateway: WAN" width="500">
 
-![Bezeroak gateway: LAN](irudiak/06_bezeroak_lan.png)
+<img src="irudiak/06_bezeroak_lan.png" alt="Bezeroak gateway: LAN" width="450">
 
-![Bezeroak gateway: DHCP](irudiak/07_bezeroak_dhcp.png)
+<img src="irudiak/07_bezeroak_dhcp.png" alt="Bezeroak gateway: DHCP" width="450">
 
-![Bezeroak gateway: Wireless](irudiak/08_bezeroak_wireless.png)
+<img src="irudiak/08_bezeroak_wireless.png" alt="Bezeroak gateway: Wireless" width="450">
 
 **Mugikorra integratuta:**
 
-![Mugikorra integratuta](irudiak/09_bezeroak_mugikorra.png)
+<img src="irudiak/09_bezeroak_mugikorra.png" alt="Mugikorra integratuta" width="220">
 
 ### Inprimagailuak gateway-a
 
@@ -62,9 +62,9 @@ Gateway honek inprimagailuen gela kudeatzen du, eta honek 10 gailu izango du. IT
 - 32 − 4 = 28 izango da sarearen maskara
 - **192.168.10.0/28**
 
-![Inprimagailuak gateway: WAN](irudiak/12_inprimagailuak_wan.png)
+<img src="irudiak/12_inprimagailuak_wan.png" alt="Inprimagailuak gateway: WAN" width="350">
 
-![Inprimagailuak gateway: LAN eta DHCP](irudiak/13_inprimagailuak_lan_dhcp.png)
+<img src="irudiak/13_inprimagailuak_lan_dhcp.png" alt="Inprimagailuak gateway: LAN eta DHCP" width="400">
 
 ---
 
@@ -74,31 +74,31 @@ Gure enpresa web-streaming zerbitzuetan oinarritzen da. Horregatik web zerbitzar
 
 Lehen makina bera konfiguratu behar dugu.
 
-![IsarD cloud machine](irudiak/16_isard_goiburua.png)
+<img src="irudiak/16_isard_goiburua.png" alt="IsarD cloud machine" width="500">
 
-![Makinaren konfigurazioa](irudiak/17_isard_hardware.png)
+<img src="irudiak/17_isard_hardware.png" alt="Makinaren konfigurazioa" width="700">
 
 Gero IIS eta DNS zerbitzuak konfiguratu:
 
-![DNS zerbitzaria konfiguratzeko asistentea](irudiak/18_dns_asistentea.png)
+<img src="irudiak/18_dns_asistentea.png" alt="DNS zerbitzaria konfiguratzeko asistentea" width="400">
 
-![DNS: zona zuzena](irudiak/19_dns_zona_zuzena.png)
+<img src="irudiak/19_dns_zona_zuzena.png" alt="DNS: zona zuzena" width="550">
 
-![DNS: zona alderantzizkoa](irudiak/20_dns_zona_alderantzizkoa.png)
+<img src="irudiak/20_dns_zona_alderantzizkoa.png" alt="DNS: zona alderantzizkoa" width="550">
 
 Gero C:/InterPub-en zure orriaren karpeta sortu eta han txertatu:
 
-![Orriaren karpeta](irudiak/21_inetpub_karpeta.png)
+<img src="irudiak/21_inetpub_karpeta.png" alt="Orriaren karpeta" width="300">
 
 "Nueva pagina" eta karpeta hori ezarri IIS-en:
 
-![IIS gunea](irudiak/22_iis_gunea.png)
+<img src="irudiak/22_iis_gunea.png" alt="IIS gunea" width="450">
 
 Behin hau eginda zerbitzariaren IP-az edo konfiguratutako DNS-a erabiliz web orrira eramango behar zeniguke.
 
 Bezeroen saretik konektatuta:
 
-![Web orria bezeroen saretik](irudiak/23_nabigatzailea.png)
+<img src="irudiak/23_nabigatzailea.png" alt="Web orria bezeroen saretik" width="400">
 
 ---
 
@@ -106,19 +106,19 @@ Bezeroen saretik konektatuta:
 
 ### 10.X (inprimagailuak) saretik
 
-![tracert 8.8.8.8](irudiak/24_tracert.png)
+<img src="irudiak/24_tracert.png" alt="tracert 8.8.8.8" width="450">
 
 ### 70.X saretik 40.X-ra, NAT proba
 
 192.168.40.120 IP-tik nire 192.168.70.203 makinara egin dugu ping.
 
-![ipconfig: Ethernet](irudiak/25_ipconfig_ethernet.png)
+<img src="irudiak/25_ipconfig_ethernet.png" alt="ipconfig: Ethernet" width="450">
 
-![ipconfig: Wi-Fi](irudiak/26_ipconfig_wifi.png)
+<img src="irudiak/26_ipconfig_wifi.png" alt="ipconfig: Wi-Fi" width="450">
 
 Routerrak NAT izaterakoan, sare barruko gailua agertu beharrean Mikrotikaren IP-a agertuko da, hau da NAT-aren funtzioa.
 
-![Wireshark: NAT proba](irudiak/27_wireshark_nat.png)
+<img src="irudiak/27_wireshark_nat.png" alt="Wireshark: NAT proba" width="700">
 
 ### Bi subsareen artean
 
@@ -126,4 +126,4 @@ Orain bi subsareen artean, ez duela NAT-erik gailu-beraren IP-a aurkeztu beharko
 
 Nire bezeroen sareko mugikorrera egin dut ping 20.11 IP-a zuela, inprimagailu saretik (10.0/28).
 
-![Wireshark: subsareen arteko ping-a](irudiak/28_wireshark_subsareak.png)
+<img src="irudiak/28_wireshark_subsareak.png" alt="Wireshark: subsareen arteko ping-a" width="450">
