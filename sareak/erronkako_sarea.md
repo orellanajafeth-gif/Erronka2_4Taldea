@@ -40,6 +40,9 @@ Honek bezeroen sarea kudeatzen du. Mikrotik-era konektatzen da …40.5 IP-az eta
 - 2⁵ = 32
 - 32 − 5 = 27 da sarearen maskara
 - **192.168.20.0/27**
+-  Nola interfaze honetan ezin dugu horrela aplikatu beste maskara mota kalkulatu behar dugu.
+-  32 = 11100000 = 128 + 64 + 32 = 224
+-  **255.255.255.224** izango zen maskara
 
 <img src="irudiak/05_bezeroak_wan.png" alt="Bezeroak gateway: WAN" width="500">
 
@@ -61,6 +64,9 @@ Gateway honek inprimagailuen gela kudeatzen du, eta honek 10 gailu izango du. IT
 - 2⁴ = 16
 - 32 − 4 = 28 izango da sarearen maskara
 - **192.168.10.0/28**
+- Nola interfaze honetan ezin dugu horrela aplikatu beste maskara mota kalkulatu behar dugu.
+- 16 = 11110000 = 128 + 64 + 32 + 16 = 240
+- Maskara **255.255.255.240** izango zen
 
 <img src="irudiak/12_inprimagailuak_wan.png" alt="Inprimagailuak gateway: WAN" width="350">
 
