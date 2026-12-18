@@ -6,7 +6,6 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
-
 }
 
 .box{
@@ -15,10 +14,10 @@
     border-radius: 10px;
     margin-top: 65px;
     background-color: #000000;
-    box-shadow: 0px 10px 13px #b00000;   
-    transition: 0.3s;
+    box-shadow: 0px 10px 13px #b00000;
     z-index: 10;
     color: white;
+    transition: 0.3s;
 }
 
 #row_harpidetza{
