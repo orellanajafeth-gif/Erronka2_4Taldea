@@ -1,12 +1,26 @@
 # Datubasea
 ## 1.Datubase aukeraketa
-Aukeratu dugu pasaden erronkako datubase hau:
+Aurreko erronkako datu-base hau aukeratu dugu:
 ![alt](Datubase_Kapturak/Datubasea_ER_Diagrama.png)
-![alt](Datubase_Kapturak/Datubasea_Erlazionala.png)
+Eredu erlazionala (PK: gako nagusia, FK: kanpo-gakoa):
+
+```text
+PLANA (ID_PLANA PK, Mota, Prezioa)
+HARPIDETZA (ID_HARPIDETZA PK, Hasiera_data, Amaiera_data, ID_PLANA FK, NAN FK)
+ERABILTZAILEA (NAN PK, Izena, Abizena, Emaila, Pasahitza, ID_PLANA FK)
+PERFIL (ID_PERFIL PK, Mota, NAN FK)
+EDUKIAK (ID_EDUKIAK PK, Izenburua, Deskribapena, Urtea, Adin_sailkapena, Mota)
+PELIKULAK (ID_EDUKIAK PK FK, Zuzendaria, Iraupena_min)
+DOKU (ID_EDUKIAK PK FK, Iraupena_min, Gaia)
+SERIEAK (ID_EDUKIAK PK FK)
+IKUSI (ID_PERFIL PK FK, ID_EDUKIAK PK FK, Bistaratzeko PK, Amaiera)
+DENBORALDIAK (ID_DENBORALDIA PK, Zenbakia, ID_EDUKIAK FK)
+KAPITULOAK (ID_KAPITULUAK PK, Izena, ID_DENBORALDIA FK)
+```
 
 ## 2. Sortutako taulak eta CREATE sententziak
 
-Datu-basea `streaming` izenekoa da eta 11 taula ditu. Hona hemen CREATE sententzia guztiak:
+Datu-basea `streaming` izenekoa da eta 11 taula ditu. Hona hemen jatorrizko CREATE sententzia guztiak (ondoren egindako `ALTER TABLE` aldaketak 7.4 atalean daude):
 
 ```sql
 CREATE DATABASE streaming;
@@ -103,7 +117,7 @@ CREATE TABLE KAPITULOAK (
 | Taula | Gako nagusia (PK) | Kanpo-gakoak (FK) | Erreferentzia |
 |---|---|---|---|
 | PLANA | ID_PLANA | - | - |
-| HARPIDETZA | ID_HARPIDETZA | ID_PLANA | PLANA(ID_PLANA) |
+| HARPIDETZA | ID_HARPIDETZA | ID_PLANA, NAN | PLANA(ID_PLANA), ERABILTZAILEA(NAN) |
 | ERABILTZAILEA | NAN | ID_PLANA | PLANA(ID_PLANA) |
 | PERFIL | ID_PERFIL | NAN | ERABILTZAILEA(NAN) |
 | EDUKIAK | ID_EDUKIAK | - | - |
@@ -147,7 +161,7 @@ Adibidez, UNIQUE arauari esker bi erabiltzailek ezin dute posta elektroniko bera
 
 
 ## 6.Adimen Artifiziala
-Gero, Adimen artifiziala eskatu diogu datuak tauletan sartzeko, emen promt:
+Gero, Adimen artifiziala eskatu diogu datuak tauletan sartzeko, hona hemen prompt-a:
 - Prompt 1 (erantsitako errubrikaren atzipenarekin, gutxienez 50 erabiltzaile, 50 eduki eta 50 ikusi eskatzen dituena): "eman datuak tauletan sartzeko, eta irudian eskatzen dituenak baino gehiago izan behar dira"
  
 Hemen irudiak:
@@ -212,7 +226,7 @@ Beste baldintza batzuk ere bermatu dira:
 - Hasierako 60 edukiak gutxienez behin ikusi dira. Gainera, 3 eduki berri gehitu dira (2 film eta dokumental bat) ikustaldirik gabe, 4. kontsultak emaitzak itzul ditzan.
 - Ikustaldien datak 2026ko irailaren 1etik abenduaren 15era bitartekoak dira.
 
-Taulen egitura ez da aldatu (`CREATE` sententziak berdinak dira): `HARPIDETZA`, `IKUSI` eta `KAPITULOAK` taulen datuak aldatu dira, eta `EDUKIAK`, `PELIKULAK` eta `DOKU` tauletan 3 eduki berri gehitu dira. Emaitza `streaming_final.sql` fitxategia da. Zuzenketen ondoren, datu-basea errorerik gabe inportatzen da (kanpo-gakoekin) eta egiaztapen-kontsulta guztiek 0 akats itzultzen dituzte.
+Zuzenketa hauetan taulen egitura ez da aldatu (egitura-aldaketak 7.4 atalean daude): `HARPIDETZA`, `IKUSI` eta `KAPITULOAK` taulen datuak aldatu dira, eta `EDUKIAK`, `PELIKULAK` eta `DOKU` tauletan 3 eduki berri gehitu dira. Emaitza `streaming_final.sql` fitxategia da. Zuzenketen ondoren, datu-basea errorerik gabe inportatzen da (kanpo-gakoekin) eta egiaztapen-kontsulta guztiek 0 akats itzultzen dituzte.
 
 ### 7.3 Kontsultengatik egin behar izan ditugun aldaketa gehiago
 
@@ -269,7 +283,7 @@ UPDATE HARPIDETZA SET NAN = '43689519F' WHERE ID_HARPIDETZA = 14;
 UPDATE HARPIDETZA SET NAN = '11245123D' WHERE ID_HARPIDETZA = 15;
 ```
  
-Harpidetza bakoitza bere erabiltzailearen planarekin bat datorren planari esleitu zaio. Erabiltzaile guztiek gutxienez harpidetza bat dute, eta batzuek hainbat (kadukatuak eta berritzeak), 8. eta 9. kontsultek emaitzak itzul ditzaten (harpidetza bakarrarekin inork ez luke 20 € gaindituko). Aurreko 15 harpidetzez gain, beste 56 gehitu dira (16-71), NAN-arekin zuzenean `streaming_final.sql` fitxategian, beraz guztira 71 harpidetza daude.
+Harpidetza bakoitza erabiltzaile bati esleitu zaio, eta harpidetzaren plana bat dator erabiltzailearen planarekin. Erabiltzaile guztiek gutxienez harpidetza bat dute, eta batzuek hainbat (kadukatuak eta berritzeak), 8. eta 9. kontsultek emaitzak itzul ditzaten (harpidetza bakarrarekin inork ez luke 20 € gaindituko). Aurreko 15 harpidetzez gain, beste 56 gehitu dira (16-71), NAN-arekin zuzenean `streaming_final.sql` fitxategian, beraz guztira 71 harpidetza daude.
  
 **3. Ikustaldiaren amaiera-ordua `IKUSI` taulan** (`TIMESTAMPDIFF` erabili ahal izateko):
  
@@ -298,13 +312,13 @@ WHERE e.Mota = 'SERIEA';
  
 Atal honetan "ERRONKAKO KONTSULTAK 2026" dokumentuko kontsulta guztiak azaltzen dira. Kontsulta bakoitzeko hiru gauza jarri dira: **SQL sententzia**, **exekuzioaren ebidentzia (pantaila-kaptura)** eta **konplexutasuna** (erabilitako taulak eta tresnak).
  
-Kapturak `Datubase_Kapturak` karpetan gorde dira (`Kontsulta1.png`, `Kontsulta2.png`...).
+Kapturak `Datubase_Kapturak` karpetan gorde dira (`K1.png`, `K2.png`...).
  
 ### 8.1 Kontsultak eta ebidentziak
  
 #### 1. Serieei buruzko informazioa
  
-Seriearen edukia, denboraldia eta kapituluaren izena erakusten ditu. `KAPITULOAK` taulak `Izena` eremua bakarrik du, beraz kapituluaren xehetasun gisa hori erakusten da.
+Kapitulu bakoitzeko, seriearen ID-a, kapituluaren izena, denboraldiaren zenbakia eta seriearen izenburua erakusten ditu. `DENBORALDIAK` taulatik `Zenbakia` eremua bakarrik erakusten da; taula hori serieak eta kapituluak lotzeko ere erabiltzen da. `KAPITULOAK` taulak `Izena` eremua bakarrik du, beraz kapituluaren xehetasun gisa hori erakusten da.
  
 ```sql
 SELECT e.ID_EDUKIAK, k.Izena, d.Zenbakia, e.Izenburua
@@ -332,7 +346,7 @@ Emaitza: 60 erabiltzaile, denek gutxienez 40 ikustaldirekin (adib. 11245123D: 82
  
 ![alt](Datubase_Kapturak/K2.png)
  
-**Konplexutasuna:** 2 taula (PERFIL, IKUSI), JOIN, GROUP BY, COUNT. Erabiltzaile bat hainbat profiletan ager daitekeenez, NAN bidez taldekatzen da, ez profil bidez.
+**Konplexutasuna:** 2 taula (PERFIL, IKUSI), JOIN, GROUP BY, COUNT. Erabiltzaile batek hainbat profil izan ditzakeenez, NAN bidez taldekatzen da, ez profil bidez.
  
 #### 3. Ikusienak: bost eduki ikusienak
  
@@ -408,7 +422,7 @@ WHERE h.Amaiera_data IS NULL OR h.Amaiera_data >= '2026-09-15'
 GROUP BY h.NAN;
 ```
  
-Emaitza: 60 erabiltzaile (adib. 11245123D: 17,99 €).
+Emaitza: 60 erabiltzaile (adib. 11245123D: 17,99 €). Oharra: kontsultak harpidetza bakoitzaren planaren prezioa behin batzen du, ez hiru hilabeteetan hilero ordaindutakoa.
  
 ![alt](Datubase_Kapturak/K7.png)
  
@@ -489,7 +503,7 @@ ORDER BY minutuak DESC
 LIMIT 1;
 ```
  
-Emaitza: 10173 minutu (29114289S erabiltzailea).
+Emaitza: 10173 minutu. Kontsultak minutuak bakarrik erakusten ditu; 11. kontsultaren emaitzekin alderatuta, 29114289S erabiltzaileari dagozkio.
  
 ![alt](Datubase_Kapturak/K12.png)
  
@@ -506,7 +520,7 @@ ORDER BY minutuak ASC
 LIMIT 1;
 ```
  
-Emaitza: 2818 minutu (16561596D erabiltzailea). Erabiltzaile guztiek ikustaldiak dituztenez, `JOIN`-ak ez du inor baztertzen.
+Emaitza: 2818 minutu. Kontsultak minutuak bakarrik erakusten ditu; 11. kontsultaren emaitzekin alderatuta, 16561596D erabiltzaileari dagozkio. Erabiltzaile guztiek ikustaldiak dituztenez, `JOIN`-ak ez du inor baztertzen.
  
 ![alt](Datubase_Kapturak/K13.png)
  
@@ -522,6 +536,8 @@ GROUP BY p.NAN;
 ```
  
 `DISTINCT` erabiltzen da eduki bera hainbat aldiz ikusi bada, behin bakarrik kontatzeko (adib. 11245123D: 82 ikustaldi, baina 46 eduki ezberdin).
+ 
+Emaitza: 60 erabiltzaile.
  
 ![alt](Datubase_Kapturak/K14.png)
  
@@ -557,6 +573,8 @@ GROUP BY p.Mota
 ORDER BY ikustaldiak DESC;
 ```
  
+Emaitza: Heldua: 2583, Haurra: 256, Nerabea: 171.
+ 
 ![alt](Datubase_Kapturak/K16a.png)
  
 **Konplexutasuna:** 3 taula (PERFIL, IKUSI, EDUKIAK), 2 JOIN, GROUP BY, COUNT, ORDER BY.
@@ -590,6 +608,8 @@ HAVING COUNT(*) >= 2
 ORDER BY ikustaldiak DESC;
 ```
  
+Emaitza: 8 zuzendari; lehenengo hirurak Mikel Zubizarreta (227), Nerea Olaizola (209) eta Laura Garmendia (198).
+ 
 ![alt](Datubase_Kapturak/K16c.png)
  
 **Konplexutasuna:** 3 taula (PELIKULAK, EDUKIAK, IKUSI), 2 JOIN, GROUP BY, COUNT, HAVING, ORDER BY.
@@ -603,6 +623,8 @@ JOIN edukiak e ON e.ID_EDUKIAK = dk.ID_EDUKIAK
 JOIN ikusi i ON i.ID_EDUKIAK = e.ID_EDUKIAK
 GROUP BY dk.Gaia;
 ```
+ 
+Emaitza: Natura: 182, Kultura: 166, Teknologia: 124, Zientzia: 95, Gastronomia: 82.
  
 ![alt](Datubase_Kapturak/K16d.png)
  
@@ -618,6 +640,8 @@ JOIN kapituloak k ON k.ID_DENBORALDIA = d.ID_DENBORALDIA
 GROUP BY e.ID_EDUKIAK, e.Izenburua
 HAVING COUNT(*) > 10;
 ```
+ 
+Emaitza: 12 serie, bakoitza 12 kapitulurekin.
  
 ![alt](Datubase_Kapturak/K16e.png)
  
@@ -656,11 +680,11 @@ HAVING COUNT(*) > 10;
 
 **Gero editatu httpd-xampp.conf eta beherago aldatu "Require local" - "Require ip 192.168.70.0/24"**
 
-![alt](Datubase_Kapturak/require1.png)
+![alt](Datubase_Kapturak/Require1.png)
 
-![alt](Datubase_Kapturak/require2.png)
+![alt](Datubase_Kapturak/Require2.png)
 
-**Azkenetik nabigatzailera joan eta datu-basea dagoen ekipoaren IPa (http://192.168.70.55/phpmyadmin)**
+**Azkenik, nabigatzailera joan eta datu-basea dagoen ekipoaren IPa (http://192.168.70.212/phpmyadmin)**
 
 ![alt](Datubase_Kapturak/Nabigatzailea.png)
 
@@ -668,8 +692,8 @@ HAVING COUNT(*) > 10;
 
 ## 10. MYSQL SHELL
 
-**Lehenengo Visual C++ 2022 distribusioa deskargatu ez baduzu.**
-Hau descargatu behar da, izan ere, behar da MYSQL SHELL deskargatzeko.
+**Lehenengo, Microsoft Visual C++ v14 birbanagarria instalatu, ez baduzu.**
+MySQL Shell instalatzeko beharrezkoa da.
 
 ![alt](Datubase_Kapturak/VisualC++.png)
 
@@ -689,7 +713,7 @@ Hau descargatu behar da, izan ere, behar da MYSQL SHELL deskargatzeko.
 
 ![alt text](Datubase_Kapturak/MYSQLSHELL6.png)
 
-**Azkenetik, ireki MYSQL SHELL eta conectatu erabiltzailea eta IP-a jartzen.**
+**Azkenik, ireki MySQL Shell eta konektatu, erabiltzailea eta IP helbidea jarrita.**
 
 ![alt text](Datubase_Kapturak/SHELL1.png)
 
@@ -704,3 +728,7 @@ Hau descargatu behar da, izan ere, behar da MYSQL SHELL deskargatzeko.
 ![alt text](Datubase_Kapturak/SHELL5.png)
 
 ![alt text](Datubase_Kapturak/SHELL6.png)
+
+![alt text](Datubase_Kapturak/SHELL7.png)
+
+![alt text](Datubase_Kapturak/SHELL8.png)
