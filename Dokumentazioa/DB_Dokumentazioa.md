@@ -176,7 +176,14 @@ Hemen irudiak:
 
 ![alt](Datubase_Kapturak/Adimen_Artifiziala_Datuak12.png)
 
-### 6.1 Izandako arazoa: erabiltzaile bakoitzeko gutxienez 40 ikustaldi
+Datuak zuzentzeko eta kontsultak egokitzeko egin behar izan ditugun aldaketak 7. atalean azaltzen dira.
+
+
+## 7. Egindako aldaketak
+
+Atal honetan proiektuan zehar egin behar izan ditugun aldaketa guztiak batzen dira: datuetan egindako zuzenketak, kontsultengatik egin behar izan ditugun aldaketak eta datu-basearen egituran egindako aldaketak.
+
+### 7.1 Izandako arazoa: erabiltzaile bakoitzeko gutxienez 40 ikustaldi
 
 Aurreko eskaeran Adimen Artifizialari datuak eskatu genizkion (50 erabiltzaile, 50 eduki eta 50 ikusi baino gehiago), baina esatea ahaztu zitzaigun beste baldintza bat: **erabiltzaile bakoitzak gutxienez 40 ikustaldi (`Bistaratzeko`) izan behar ditu**. Ondorioz, sortutako `IKUSI` taulak 120 erregistro bakarrik zituen, eta erabiltzaile bakoitzak 0 eta 9 ikustaldi artean zituen. Beraz, baldintza ez zen betetzen.
 
@@ -184,7 +191,7 @@ Arazoa konpontzeko, datu-basearen fitxategia (`streaming.sql`) erantsi eta bigar
 
 - Prompt 2 (`streaming.sql` fitxategia erantsita): "Esatea ahaztu zitzaidan, erabiltzaile bakoitzak gutxienez 40 Bistaratzeko izan behar ditu. Hartu datu-basea eta egin beharrezko aldaketak dena ondo bat etor dadin, inolako akatsik gabe"
 
-### 6.2 Adimen Artifizialak aurkitutako arazoak eta egindako zuzenketak
+### 7.2 Adimen Artifizialak aurkitutako arazoak eta egindako zuzenketak
 
 Adimen Artifizialak datu-basea probatu zuen (MariaDB zerbitzari batean inportatuta eta kontsultekin egiaztatuta). Ikustaldi gutxiegiez gain, datuetan beste akats batzuk aurkitu zituen eta guztiak zuzendu zituen:
 
@@ -207,7 +214,7 @@ Beste baldintza batzuk ere bermatu dira:
 
 Taulen egitura ez da aldatu (`CREATE` sententziak berdinak dira): `HARPIDETZA`, `IKUSI` eta `KAPITULOAK` taulen datuak aldatu dira, eta `EDUKIAK`, `PELIKULAK` eta `DOKU` tauletan 3 eduki berri gehitu dira. Emaitza `streaming_final.sql` fitxategia da. Zuzenketen ondoren, datu-basea errorerik gabe inportatzen da (kanpo-gakoekin) eta egiaztapen-kontsulta guztiek 0 akats itzultzen dituzte.
 
-### 6.3 Kontsultengatik egin behar izan ditugun aldaketa gehiago
+### 7.3 Kontsultengatik egin behar izan ditugun aldaketa gehiago
 
 Datuak zuzendu ondoren kontsultak probatu genituen, eta batzuek ez zuten daturik ematen. Horregatik, Adimen Artifizialari beste bi eskaera egin genizkion:
 
@@ -224,13 +231,7 @@ Adimen Artifizialak 21 kontsultak exekutatu zituen datu-base berrian, eta ondore
 
 Gainera, kontsulta gehienen emaitzak (2, 3, 5-15) berriro kalkulatu dira, eta dokumentuko testuak datu berriekin eguneratu dira. Kontsulten SQL sententziak ez dira aldatu.
 
-## 7. Kontsultak
- 
-Atal honetan "ERRONKAKO KONTSULTAK 2026" dokumentuko kontsulta guztiak azaltzen dira. Kontsulta bakoitzeko hiru gauza jarri dira: **SQL sententzia**, **exekuzioaren ebidentzia (pantaila-kaptura)** eta **konplexutasuna** (erabilitako taulak eta tresnak).
- 
-Kapturak `Datubase_Kapturak` karpetan gorde dira (`Kontsulta1.png`, `Kontsulta2.png`...).
- 
-### 7.1 Kontsultak egiteko datu-basean egindako aldaketak
+### 7.4 Kontsultak egiteko datu-basean egindako aldaketak
  
 Jatorrizko diseinuan `HARPIDETZA` taulak ez zuen erabiltzailearekin loturarik, eta ez zegoen prezioen daturik. Gainera, `IKUSI` taulak ikustaldiaren hasiera soilik gordetzen zuen. Beraz, 6-13 kontsultak egiteko hiru aldaketa egin dira:
  
@@ -292,7 +293,14 @@ SET i.Amaiera = DATE_ADD(i.Bistaratzeko, INTERVAL 45 MINUTE)
 WHERE e.Mota = 'SERIEA';
 ```
  
-### 7.2 Kontsultak eta ebidentziak
+
+## 8. Kontsultak
+ 
+Atal honetan "ERRONKAKO KONTSULTAK 2026" dokumentuko kontsulta guztiak azaltzen dira. Kontsulta bakoitzeko hiru gauza jarri dira: **SQL sententzia**, **exekuzioaren ebidentzia (pantaila-kaptura)** eta **konplexutasuna** (erabilitako taulak eta tresnak).
+ 
+Kapturak `Datubase_Kapturak` karpetan gorde dira (`Kontsulta1.png`, `Kontsulta2.png`...).
+ 
+### 8.1 Kontsultak eta ebidentziak
  
 #### 1. Serieei buruzko informazioa
  
@@ -351,7 +359,7 @@ FROM edukiak
 WHERE ID_EDUKIAK NOT IN (SELECT ID_EDUKIAK FROM ikusi);
 ```
  
-Emaitza: 3 eduki ikusi gabe (*Ilargiaren Alde Iluna*, *El archivo perdido* eta *Mendietako Oroitzapenak*). Hasierako datuetan eduki guztiak ikusita zeuden, beraz kontsulta honek emaitzarik izan zezan 3 eduki berri sartu dira (2 film eta dokumental bat) `streaming_final.sql` fitxategian.
+Emaitza: 3 eduki ikusi gabe (*Ilargiaren Alde Iluna*, *El archivo perdido* eta *Mendietako Oroitzapenak*). Kontsulta honek emaitzarik izan zezan, 3 eduki berri gehitu behar izan dira (ikus 7.3 atala).
  
 ![alt](Datubase_Kapturak/K4.png)
  
@@ -442,7 +450,7 @@ Emaitza: Agirre (35,98 €), Aranburu (53,97 €) eta Bengoetxea (32,97 €).
  
 #### 10. Plataforman ikusitako minutu kopuru totala
  
-`TIMESTAMPDIFF` erabiltzen da hasiera eta amaiera orduen arteko minutuak kalkulatzeko (ikus 7.1 atala, `Amaiera` zutabea).
+`TIMESTAMPDIFF` erabiltzen da hasiera eta amaiera orduen arteko minutuak kalkulatzeko (ikus 7.4 atala, `Amaiera` zutabea).
  
 ```sql
 SELECT SUM(TIMESTAMPDIFF(MINUTE, Bistaratzeko, Amaiera)) AS minutuak
@@ -536,7 +544,7 @@ Emaitza: PELIKULA: 1028, DOKU: 649, SERIEA: 1333.
  
 **Konplexutasuna:** 2 taula, JOIN, GROUP BY, COUNT.
  
-### 7.3 Sortutako beste 5 kontsultak (gutxienez 3 taulakoak)
+### 8.2 Sortutako beste 5 kontsultak (gutxienez 3 taulakoak)
  
 #### 16.a Ikustaldiak profil motaren arabera
  
@@ -615,7 +623,7 @@ HAVING COUNT(*) > 10;
  
 **Konplexutasuna:** 3 taula (EDUKIAK, DENBORALDIAK, KAPITULOAK), 2 JOIN, GROUP BY, COUNT, HAVING.
  
-### 7.4 Konplexutasunaren laburpena
+### 8.3 Konplexutasunaren laburpena
  
 | Kontsulta | Taulak | Tresnak |
 |---|---|---|
@@ -640,7 +648,7 @@ HAVING COUNT(*) > 10;
 | 16.d | 3 | JOIN, GROUP BY, COUNT |
 | 16.e | 3 | JOIN, GROUP BY, COUNT, HAVING |
 
-## 8.   Nabigatzailetik sartu Datubasera
+## 9. Nabigatzailetik sartu Datubasera
 
 **Nabigatzailetik sartzeko lehenengo xampp/apache/conf/extra joan.**
 

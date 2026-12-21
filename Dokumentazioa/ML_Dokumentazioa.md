@@ -145,24 +145,25 @@ JavaScript erabili dugu orriei funtzionalitatea emateko: edukia (filma, telesail
 ### 2.6. Fitxategien Antolaketa
 
 ```
-1-Erronka-WEB-ORRIA/
-├── index.html
-|   └── style.css
-├── filmak.html
-|   ├── style.css
-|   ├── orokorra_style.css
-|   └── function_filmak.js
-├── telesailak.html
-|   ├── style.css
-|   ├── orokorra_style.css
-|   └── function_telesailak.js
-├── dokumentalak.html
-|   ├── style.css
-|   ├── orokorra_style.css
-|   └── function_dokumentalak.js
-├── harpidetza.html
-|   ├── style.css
-|   ├── orokorra_style.css
-|   └── function_harpidetza.js
-└── IMG/
+Erronka2_4Taldea
+└── WebOrria
+    ├── index.html
+    |   └── style.css
+    ├── filmak.html
+    |   ├── style.css
+    |   ├── orokorra_style.css
+    |   └── function_filmak.js
+    ├── telesailak.html
+    |   ├── style.css
+    |   ├── orokorra_style.css
+    |   └── function_telesailak.js
+    ├── dokumentalak.html
+    |   ├── style.css
+    |   ├── orokorra_style.css
+    |   └── function_dokumentalak.js
+    ├── harpidetza.html
+    |   ├── style.css
+    |   ├── orokorra_style.css
+    |   └── function_harpidetza.js
+    └── IMG/
 ```
