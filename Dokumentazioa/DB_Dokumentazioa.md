@@ -660,9 +660,47 @@ HAVING COUNT(*) > 10;
 
 ![alt](Datubase_Kapturak/require2.png)
 
-**Azkenetik nabigatzailera joan eta datu-basea dagoen ekipoaren IPa (http://192.168.70.212/phpmyadmin)**
+**Azkenetik nabigatzailera joan eta datu-basea dagoen ekipoaren IPa (http://192.168.70.55/phpmyadmin)**
 
 ![alt](Datubase_Kapturak/Nabigatzailea.png)
 
 ![alt](Datubase_Kapturak/Egiaztapena.png)
 
+## 10. MYSQL SHELL
+
+**Lehenengo Visual C++ 2022 distribusioa deskargatu ez baduzu.**
+Hau descargatu behar da, izan ere, behar da MYSQL SHELL deskargatzeko.
+
+![alt](Datubase_Kapturak/VisualC++.png)
+
+**Gero, bilatu MYSQL SHELL eta descargatu eta instalazio pausoak jarraitu.**
+
+![alt text](Datubase_Kapturak/MYSQLSHELL0.png)
+
+![alt text](Datubase_Kapturak/MYSQLSHELL1.png)
+
+![alt text](Datubase_Kapturak/MYSQLSHELL2.png)
+
+![alt text](Datubase_Kapturak/MYSQLSHELL3.png)
+
+![alt text](Datubase_Kapturak/MYSQLSHELL4.png)
+
+![alt text](Datubase_Kapturak/MYSQLSHELL5.png)
+
+![alt text](Datubase_Kapturak/MYSQLSHELL6.png)
+
+**Azkenetik, ireki MYSQL SHELL eta conectatu erabiltzailea eta IP-a jartzen.**
+
+![alt text](Datubase_Kapturak/SHELL1.png)
+
+![alt text](Datubase_Kapturak/SHELL2.png)
+
+### 10.1 Kontsultak MYSQL SHELL-etik
+
+![alt text](Datubase_Kapturak/SHELL3.png)
+
+![alt text](Datubase_Kapturak/SHELL4.png)
+
+![alt text](Datubase_Kapturak/SHELL5.png)
+
+![alt text](Datubase_Kapturak/SHELL6.png)
